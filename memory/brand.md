@@ -35,6 +35,8 @@ updated: 2026-12-12
 
 Proportion 60 / 30 / 10 (neutrals / teal / gold). The teal and gold come from the Omara Protect reels (technician polo, gold mist, end cards).
 
+> **Note (`D:\Omara Guidelines.pdf`, 2026-12-12):** Client brand deck lists `#1B6163` (deep teal), `#DE981C` (amber gold), `#F8E203` (bright gold), `#8E2623` (burgundy), `#252422` (charcoal), `#FFFFFF` (white), and `Playfair Display` (italic) + `Lato`. Confirm with Shubham under `OQ-02` whether to keep the web's quiet-luxury `#0F3D3E`/`#B8955A`/`Cormorant Garamond` palette or align tokens to the brand PDF.
+
 ## Typography
 
 - Display: **Cormorant Garamond** 500 (thin, elegant serif; matches the premium reel lettering)

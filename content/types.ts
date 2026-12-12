@@ -133,7 +133,14 @@ export interface StudioScene {
   name: string;
   subtitle: string;
   layers: StudioLayerKey[];
-  baseImageSrc?: string; // TODO: Phase 3 Studio layered assets
+  baseImageSrc: string;
+  aiGenerated: boolean;
+}
+
+export interface StudioTextureAsset {
+  material: FabricMaterial;
+  label: string;
+  src: string;
   aiGenerated: boolean;
 }
 

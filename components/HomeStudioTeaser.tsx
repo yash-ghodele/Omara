@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "@phosphor-icons/react";
 import type { SwatchTone } from "@/content/types";
@@ -11,7 +12,9 @@ interface TeaserSwatch {
   label: string;
   materialNote: string;
   tone: SwatchTone;
+  textureSrc: string;
   sheerNote: string;
+  overlayClass: string;
 }
 
 const TEASER_SWATCHES: TeaserSwatch[] = [
@@ -20,35 +23,45 @@ const TEASER_SWATCHES: TeaserSwatch[] = [
     label: "Curtain fabric: sheer ivory linen",
     materialNote: "Sheer ivory linen · Soft morning light",
     tone: "ivory",
+    textureSrc: "/studio/textures/sheer.webp",
     sheerNote: "Translucent daytime filter",
+    overlayClass: "bg-ivory/15",
   },
   {
     id: "warm-linen",
     label: "Curtain fabric: warm oat linen",
     materialNote: "Warm oat linen · Natural weave",
     tone: "linen",
+    textureSrc: "/studio/textures/linen.webp",
     sheerNote: "Gentle diffused daylight",
+    overlayClass: "bg-linen/25",
   },
   {
-    id: "sage-mist",
-    label: "Curtain fabric: soft sage cotton-linen",
-    materialNote: "Soft sage blend · Calm living tone",
+    id: "combed-cotton",
+    label: "Curtain fabric: crisp ivory cotton",
+    materialNote: "Combed ivory cotton · Calm drape",
     tone: "teal-100",
-    sheerNote: "Cool shade & crisp pleat",
+    textureSrc: "/studio/textures/cotton.webp",
+    sheerNote: "Soft breathable weave",
+    overlayClass: "bg-teal-100/20",
   },
   {
     id: "deep-teal",
     label: "Curtain fabric: deep teal blackout",
     materialNote: "Deep teal blackout · Evening privacy",
     tone: "teal-900",
+    textureSrc: "/studio/textures/blackout.webp",
     sheerNote: "Room-darkening drape",
+    overlayClass: "bg-teal-900/35",
   },
   {
     id: "antique-gold",
     label: "Curtain fabric: antique gold silk-blend",
     materialNote: "Antique gold silk-blend · Festive warmth",
     tone: "gold-500",
+    textureSrc: "/studio/textures/silk-blend.webp",
     sheerNote: "Subtle golden-hour sheen",
+    overlayClass: "bg-gold-500/25",
   },
 ];
 
@@ -61,40 +74,39 @@ export function HomeStudioTeaser() {
   return (
     <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
       <div className="lg:col-span-7">
-        <div className="border-gold-500/40 bg-linen/45 relative aspect-[3/2] overflow-hidden rounded-[2px] border p-5 md:p-8">
-          <div className="grid h-full grid-cols-12 gap-3">
-            <div className="border-gold-500/40 bg-ivory/75 col-span-5 flex flex-col justify-between rounded-[2px] border p-4">
-              <span className="text-stone text-[11px] font-semibold tracking-[0.14em] uppercase">
-                Room backdrop
-              </span>
-              <p className="text-stone text-xs leading-relaxed">
-                Phase 3 layered Room Studio canvas renders photorealistic
-                curtains, sofa, rug &amp; bedding here.
-              </p>
-            </div>
-
-            <div
-              className={`border-gold-500/50 col-span-7 flex flex-col justify-between rounded-[2px] border p-5 transition-colors duration-200 motion-reduce:transition-none ${SWATCH_BG_CLASS[active.tone]} ${
-                active.tone === "teal-900" ? "text-ivory" : "text-charcoal"
-              }`}
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-semibold tracking-[0.14em] uppercase opacity-80">
-                  Curtain preview layer
-                </span>
-                <span
-                  className="h-5 w-px bg-current opacity-30"
-                  aria-hidden="true"
+        <div className="border-gold-500/40 bg-linen/45 relative aspect-[3/2] overflow-hidden rounded-[2px] border">
+          <Image
+            src="/studio/scenes/living.webp"
+            alt="Omara Room Studio living room base scene"
+            fill
+            sizes="(max-width: 1024px) 100vw, 58vw"
+            className="object-cover"
+          />
+          <div
+            aria-hidden="true"
+            className={`absolute inset-0 transition-colors duration-200 motion-reduce:transition-none ${active.overlayClass}`}
+          />
+          <div className="border-gold-500/40 bg-ivory/92 absolute inset-x-4 bottom-4 flex items-center justify-between gap-3 rounded-[2px] border px-4 py-3 backdrop-blur-sm">
+            <div className="flex items-center gap-3">
+              <div className="border-gold-500/50 relative h-10 w-10 shrink-0 overflow-hidden rounded-[2px] border">
+                <Image
+                  src={active.textureSrc}
+                  alt={active.materialNote}
+                  fill
+                  sizes="40px"
+                  className="object-cover"
                 />
               </div>
-
               <div>
-                <p className="font-display text-2xl font-medium md:text-3xl">
+                <p className="text-charcoal text-sm font-semibold">
                   {active.materialNote.split(" · ")[0]}
                 </p>
-                <p className="mt-1 text-xs opacity-80">{active.sheerNote}</p>
+                <p className="text-stone text-xs">{active.sheerNote}</p>
               </div>
             </div>
+            <span className="hidden text-[11px] font-semibold tracking-[0.12em] text-teal-900 uppercase sm:inline">
+              Room Studio preview
+            </span>
           </div>
         </div>
       </div>
@@ -108,8 +120,9 @@ export function HomeStudioTeaser() {
             See it in your room before you choose.
           </h2>
           <p className="text-stone mt-4 text-base leading-[1.65]">
-            Tap a fabric swatch to preview the drape tone. Full morning, evening
-            and night lighting arrives in Room Studio.
+            Tap a fabric swatch to preview the texture and tone. Full layered
+            curtains, sofa, rug, and Morning / Evening / Night lighting arrive
+            in Room Studio.
           </p>
         </div>
 
@@ -139,7 +152,7 @@ export function HomeStudioTeaser() {
                   aria-checked={isSelected}
                   aria-label={swatch.label}
                   onClick={() => setSelectedId(swatch.id)}
-                  className={`border-ivory relative inline-flex h-11 w-11 items-center justify-center rounded-full border-2 transition-transform ${
+                  className={`border-ivory relative h-11 w-11 overflow-hidden rounded-full border-2 transition-transform ${
                     SWATCH_BG_CLASS[swatch.tone]
                   } ${
                     isSelected
@@ -147,6 +160,13 @@ export function HomeStudioTeaser() {
                       : "ring-gold-500/40 ring-1 hover:scale-105"
                   }`}
                 >
+                  <Image
+                    src={swatch.textureSrc}
+                    alt=""
+                    fill
+                    sizes="44px"
+                    className="object-cover"
+                  />
                   <span className="sr-only">{swatch.label}</span>
                 </button>
               );

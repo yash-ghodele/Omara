@@ -71,7 +71,18 @@ updated: 2026-12-12
 
 ## AI-generated assets in use
 
-_None in Phase 2. (`content/rooms.ts` flags `aiGenerated: true` for future Phase 3 Studio scenes once assets are added.)_
+Generated via Higgsfield (`gpt_image_2_6`) strictly for Room Studio base scenes and abstract fabric textures (`CLAUDE.md` rule 4; all tagged `aiGenerated: true` in `content/rooms.ts`):
+
+- `public/studio/scenes/living.webp` — Living room Studio base scene (`components/HomeStudioTeaser.tsx`, `app/studio/page.tsx`, `content/rooms.ts`)
+- `public/studio/scenes/bedroom.webp` — Bedroom Studio base scene (`app/studio/page.tsx`, `content/rooms.ts`)
+- `public/studio/scenes/dining.webp` — Dining Studio base scene (`app/studio/page.tsx`, `content/rooms.ts`)
+- `public/studio/scenes/kids.webp` — Kids' room Studio base scene (`app/studio/page.tsx`, `content/rooms.ts`)
+- `public/studio/textures/sheer.webp` — Sheer ivory linen texture (`components/HomeStudioTeaser.tsx`, `app/studio/page.tsx`, `content/rooms.ts`)
+- `public/studio/textures/blackout.webp` — Deep teal blackout texture (`components/HomeStudioTeaser.tsx`, `app/studio/page.tsx`, `content/rooms.ts`)
+- `public/studio/textures/velvet.webp` — Charcoal-taupe velvet texture (`app/studio/page.tsx`, `content/rooms.ts`)
+- `public/studio/textures/linen.webp` — Natural warm oat linen texture (`components/HomeStudioTeaser.tsx`, `app/studio/page.tsx`, `content/rooms.ts`)
+- `public/studio/textures/cotton.webp` — Combed ivory cotton percale texture (`components/HomeStudioTeaser.tsx`, `app/studio/page.tsx`, `content/rooms.ts`)
+- `public/studio/textures/silk-blend.webp` — Antique gold silk-blend texture (`components/HomeStudioTeaser.tsx`, `app/studio/page.tsx`, `content/rooms.ts`)
 
 ## Session log
 
