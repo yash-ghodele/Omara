@@ -31,7 +31,7 @@ export const faqs: FaqItem[] = [
     group: "measurement",
     question: "How long does stitching and fitting take?",
     answer:
-      "TODO(OQ-11): Confirm standard stitching and installation turnaround times with Omara.",
+      "TODO(OQ-11): Confirm standard stitching and installation turnaround times with OMARA.",
     pendingQuestionId: "OQ-11",
   },
   {
@@ -59,7 +59,7 @@ export const faqs: FaqItem[] = [
   {
     id: "protect-safety",
     group: "protect",
-    question: "Is Omara Protect safe for kids and pets?",
+    question: "Is OMARA Protect safe for kids and pets?",
     answer:
       "TODO(OQ-04): Confirm safety data sheet, curing time, and product details from the coating supplier.",
     pendingQuestionId: "OQ-04",
@@ -93,7 +93,7 @@ export const faqs: FaqItem[] = [
     group: "delivery",
     question: "Are there separate delivery or fitting charges?",
     answer:
-      "TODO(OQ-11): Confirm delivery and installation charge structure with Omara.",
+      "TODO(OQ-11): Confirm delivery and installation charge structure with OMARA.",
     pendingQuestionId: "OQ-11",
   },
 ];
@@ -102,6 +102,6 @@ export const faqGroupLabels: Record<FaqItem["group"], string> = {
   ordering: "Ordering",
   measurement: "Measurement & fitting",
   fabrics: "Fabrics & care",
-  protect: "Omara Protect",
+  protect: "OMARA Protect",
   delivery: "Delivery",
 };

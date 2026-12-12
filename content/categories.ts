@@ -118,7 +118,7 @@ export const categories: Category[] = [
     buyingGuideTitle: "Sofa covers buying guide",
     buyingGuidePoints: [
       "Choose textured upholstery weaves that resist pilling under daily family seating.",
-      "Pair light neutral sofa fabrics with Omara Protect to help spills wipe away cleanly.",
+      "Pair light neutral sofa fabrics with OMARA Protect to help spills wipe away cleanly.",
     ],
     buyingGuideSections: [
       {
@@ -126,8 +126,8 @@ export const categories: Category[] = [
         body: "Tailored sofa covers and upholstery updates let you shift the tone of a living room—from dark to airy linen or deep teal—without replacing a sound frame.",
       },
       {
-        title: "Pairing with Omara Protect",
-        body: "Sofas see daily chai, coffee, and children's spills. An in-home Omara Protect treatment keeps liquids beading on the surface while preserving the fabric's hand-feel.",
+        title: "Pairing with OMARA Protect",
+        body: "Sofas see daily chai, coffee, and children's spills. An in-home OMARA Protect treatment keeps liquids beading on the surface while preserving the fabric's hand-feel.",
       },
     ],
     faqIds: ["protect-safety", "protect-feel", "measure-at-home"],
@@ -147,7 +147,7 @@ export const categories: Category[] = [
     buyingGuideSections: [
       {
         title: "Layering cushions and throws",
-        body: "Start with solid linen or cotton bases matching your curtains, then add a single accent tone—such as antique gold or deep teal—for visual depth without clutter.",
+        body: "Start with solid linen or cotton bases matching your curtains, then add a single accent tone—such as warm amber or deep teal—for visual depth without clutter.",
       },
     ],
     faqIds: ["see-fabrics", "areas-covered"],

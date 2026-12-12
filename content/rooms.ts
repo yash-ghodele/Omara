@@ -71,7 +71,7 @@ export const studioTextures: StudioTextureAsset[] = [
   },
   {
     material: "silk-blend",
-    label: "Antique gold silk-blend weave",
+    label: "Warm amber silk-blend weave",
     src: "/studio/textures/silk-blend.webp",
     aiGenerated: true,
   },

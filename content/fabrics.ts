@@ -1,19 +1,19 @@
 import type { FabricItem } from "./types";
 
 /**
- * Placeholder fabric catalog entries until Omara supplies confirmed SKUs & photography (TODO(OQ-13)).
+ * Placeholder fabric catalog entries until OMARA supplies confirmed SKUs & photography (TODO(OQ-13)).
  * Prices are omitted by default (TODO(OQ-09)).
  */
 export const fabrics: FabricItem[] = [
   {
     id: "placeholder-sheer-ivory-linen",
-    name: "TODO(OQ-13): Sheer Ivory Linen Drape",
+    name: "TODO(OQ-13): Sheer Cream Linen Drape",
     category: "curtains",
     rooms: ["living", "dining"],
     material: "sheer",
-    colourFamily: "Ivory & Cream",
+    colourFamily: "White & Cream",
     style: "minimal",
-    swatchTone: "ivory",
+    swatchTone: "offwhite",
     description:
       "Light-filtering woven sheer placeholder entry awaiting confirmed SKU & weave photo.",
     isPlaceholder: true,
@@ -26,33 +26,33 @@ export const fabrics: FabricItem[] = [
     material: "blackout",
     colourFamily: "Teal & Sage",
     style: "modern",
-    swatchTone: "teal-900",
+    swatchTone: "teal",
     description:
       "Full-blackout drape placeholder entry awaiting confirmed SKU & showroom photo.",
     isPlaceholder: true,
   },
   {
     id: "placeholder-silk-gold-curtain",
-    name: "TODO(OQ-13): Antique Gold Silk-Blend Drape",
+    name: "TODO(OQ-13): Amber Silk-Blend Drape",
     category: "curtains",
     rooms: ["living", "dining"],
     material: "silk-blend",
-    colourFamily: "Antique Gold",
+    colourFamily: "Amber Gold",
     style: "festive",
-    swatchTone: "gold-500",
+    swatchTone: "amber",
     description:
       "Warm-sheen festive curtain placeholder entry awaiting confirmed SKU.",
     isPlaceholder: true,
   },
   {
     id: "placeholder-roller-oat-blind",
-    name: "TODO(OQ-13): Textured Warm Linen Roller Blind",
+    name: "TODO(OQ-13): Textured Warm Sand Roller Blind",
     category: "blinds",
     rooms: ["dining", "living"],
     material: "linen",
-    colourFamily: "Warm Linen",
+    colourFamily: "Warm Sand",
     style: "modern",
-    swatchTone: "linen",
+    swatchTone: "sand",
     description:
       "Clean-line roller blind placeholder entry awaiting confirmed fabric range.",
     isPlaceholder: true,
@@ -63,7 +63,7 @@ export const fabrics: FabricItem[] = [
     category: "blinds",
     rooms: ["bedroom", "living"],
     material: "cotton",
-    colourFamily: "Charcoal & Stone",
+    colourFamily: "Ink & Stone",
     style: "classic",
     swatchTone: "stone",
     description:
@@ -76,9 +76,9 @@ export const fabrics: FabricItem[] = [
     category: "rugs-carpets",
     rooms: ["living", "dining"],
     material: "cotton",
-    colourFamily: "Warm Linen",
+    colourFamily: "Warm Sand",
     style: "classic",
-    swatchTone: "linen",
+    swatchTone: "sand",
     description:
       "Low-pile woven area rug placeholder entry awaiting confirmed dimensions & photos.",
     isPlaceholder: true,
@@ -102,22 +102,22 @@ export const fabrics: FabricItem[] = [
     category: "bedsheets-quilts",
     rooms: ["bedroom", "kids"],
     material: "cotton",
-    colourFamily: "Ivory & Cream",
+    colourFamily: "White & Cream",
     style: "minimal",
-    swatchTone: "ivory",
+    swatchTone: "white",
     description:
       "Breathable cotton bedding placeholder entry awaiting confirmed thread counts & sets.",
     isPlaceholder: true,
   },
   {
     id: "placeholder-quilted-sage-bedding",
-    name: "TODO(OQ-13): Reversible Light Quilt Set",
+    name: "TODO(OQ-13): Reversible Soft Teal Quilt Set",
     category: "bedsheets-quilts",
     rooms: ["bedroom", "kids"],
     material: "cotton",
     colourFamily: "Teal & Sage",
     style: "classic",
-    swatchTone: "teal-100",
+    swatchTone: "teal-50",
     description:
       "All-season quilt placeholder entry awaiting confirmed SKU & photos.",
     isPlaceholder: true,
@@ -128,24 +128,24 @@ export const fabrics: FabricItem[] = [
     category: "sofa-covers",
     rooms: ["living"],
     material: "velvet",
-    colourFamily: "Charcoal & Stone",
+    colourFamily: "Ink & Stone",
     style: "classic",
-    swatchTone: "charcoal",
+    swatchTone: "ink",
     description:
       "Upholstery-grade sofa cover placeholder entry awaiting confirmed fabric book.",
     isPlaceholder: true,
   },
   {
     id: "placeholder-linen-sofa-cover",
-    name: "TODO(OQ-13): Natural Linen Sofa Cover",
+    name: "TODO(OQ-13): Natural Sand Linen Sofa Cover",
     category: "sofa-covers",
     rooms: ["living"],
     material: "linen",
-    colourFamily: "Warm Linen",
+    colourFamily: "Warm Sand",
     style: "minimal",
-    swatchTone: "linen",
+    swatchTone: "sand",
     description:
-      "Breathable linen-blend sofa cover placeholder entry (Omara Protect compatible).",
+      "Breathable linen-blend sofa cover placeholder entry (OMARA Protect compatible).",
     isPlaceholder: true,
   },
   {
@@ -154,9 +154,9 @@ export const fabrics: FabricItem[] = [
     category: "decor",
     rooms: ["living", "bedroom", "dining", "kids"],
     material: "silk-blend",
-    colourFamily: "Antique Gold",
+    colourFamily: "Amber Gold",
     style: "festive",
-    swatchTone: "gold-300",
+    swatchTone: "yellow",
     description:
       "Coordinated cushion cover and throw placeholder entry awaiting confirmed SKU.",
     isPlaceholder: true,

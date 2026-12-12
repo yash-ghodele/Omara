@@ -64,7 +64,7 @@ export const services: ServiceItem[] = [
   {
     id: "protect",
     slug: "omara-protect",
-    title: "Omara Protect",
+    title: "OMARA Protect",
     promise: "At-home nano coating so spills bead up and wipe away.",
     steps: [
       "We inspect your curtains or sofas at home.",

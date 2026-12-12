@@ -14,22 +14,20 @@ export type FabricMaterial =
 export type FabricStyle = "classic" | "modern" | "minimal" | "festive";
 
 export type ColourFamily =
-  | "Ivory & Cream"
-  | "Teal & Sage"
-  | "Warm Linen"
-  | "Antique Gold"
-  | "Charcoal & Stone";
+  "White & Cream" | "Teal & Sage" | "Warm Sand" | "Amber Gold" | "Ink & Stone";
 
 export type SwatchTone =
-  | "ivory"
-  | "linen"
-  | "teal-100"
+  | "white"
+  | "offwhite"
+  | "sand"
+  | "teal-50"
+  | "teal"
   | "teal-700"
-  | "teal-900"
-  | "gold-300"
-  | "gold-500"
+  | "yellow"
+  | "amber"
+  | "maroon"
   | "stone"
-  | "charcoal";
+  | "ink";
 
 export type StudioLayerKey = "curtains" | "sofa" | "rug" | "bedding";
 
@@ -46,6 +44,18 @@ export interface RoomShowcase {
   placeholderNote: string;
 }
 
+export interface BrandValue {
+  title: string;
+  line: string;
+}
+
+export interface ProfessionalSegment {
+  id: "designers" | "hospitality" | "staging" | "resellers";
+  label: string;
+  summary: string;
+  benefits: [string, string, string];
+}
+
 export interface StoryMilestone {
   phaseLabel: string;
   title: string;
@@ -56,10 +66,12 @@ export interface StoryMilestone {
 export interface SiteConfig {
   brandName: string;
   wordmarkLabel: string;
+  eyebrowPositioning: string;
   legalEntityName: string; // TODO(OQ-16)
   gstNumber: string; // TODO(OQ-16)
   tagline: string;
   subline: string;
+  closingHeadline: string;
   cityPrimary: string;
   cityLegacy: string;
   area: string;
@@ -76,6 +88,11 @@ export interface SiteConfig {
   instagramUrl: string | null; // TODO(OQ-07)
   googleBusinessUrl: string | null; // TODO(OQ-07)
   showFormerBrand: boolean; // Gate for OQ-06
+  aboutOfficial: string;
+  visionOfficial: string;
+  missionOfficial: string;
+  striveToList: string[];
+  valuesOfficial: BrandValue[];
   rebrandHeadline: string;
   rebrandCopy: string;
   rebrandCopyWithHistory: string;
@@ -86,6 +103,9 @@ export interface SiteConfig {
   studioTeaserSubline: string;
   visitBandHeadline: string;
   visitBandCopy: string;
+  professionalsHeadline: string;
+  professionalsSubline: string;
+  professionalSegments: ProfessionalSegment[];
   protectWarrantyYears: number | null; // Derived strictly from PROTECT_WARRANTY_YEARS
   primaryNav: NavItem[];
   footerLinks: NavItem[];

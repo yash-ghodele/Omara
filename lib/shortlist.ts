@@ -13,6 +13,36 @@ export interface ShortlistEntry {
 
 const SHORTLIST_STORAGE_KEY = "omara_shortlist_v1";
 
+const V1_TONE_MAP: Record<string, SwatchTone> = {
+  ivory: "white",
+  linen: "sand",
+  "teal-100": "teal-50",
+  "teal-900": "teal",
+  "gold-300": "yellow",
+  "gold-500": "amber",
+  charcoal: "ink",
+};
+
+const VALID_TONES = new Set<SwatchTone>([
+  "white",
+  "offwhite",
+  "sand",
+  "teal-50",
+  "teal",
+  "teal-700",
+  "yellow",
+  "amber",
+  "maroon",
+  "stone",
+  "ink",
+]);
+
+function normalizeTone(raw: string | undefined): SwatchTone {
+  if (!raw) return "sand";
+  if (VALID_TONES.has(raw as SwatchTone)) return raw as SwatchTone;
+  return V1_TONE_MAP[raw] ?? "sand";
+}
+
 let cachedRaw: string | null = null;
 let cachedItems: ShortlistEntry[] = [];
 const EMPTY_LIST: ShortlistEntry[] = [];
@@ -36,13 +66,18 @@ export function getShortlistSnapshot(): ShortlistEntry[] {
     }
     const parsed = JSON.parse(raw) as unknown;
     if (Array.isArray(parsed)) {
-      cachedItems = parsed.filter(
-        (item): item is ShortlistEntry =>
-          typeof item === "object" &&
-          item !== null &&
-          typeof (item as ShortlistEntry).id === "string" &&
-          typeof (item as ShortlistEntry).name === "string"
-      );
+      cachedItems = parsed
+        .filter(
+          (item): item is ShortlistEntry =>
+            typeof item === "object" &&
+            item !== null &&
+            typeof (item as ShortlistEntry).id === "string" &&
+            typeof (item as ShortlistEntry).name === "string"
+        )
+        .map((item) => ({
+          ...item,
+          swatchTone: normalizeTone(item.swatchTone),
+        }));
       return cachedItems;
     }
     cachedItems = EMPTY_LIST;
@@ -65,7 +100,6 @@ function writeShortlist(items: ShortlistEntry[]): void {
     cachedRaw = serialized;
     cachedItems = items;
   } catch {
-    // Storage may be full or disabled; keep in-memory snapshot for this session.
     cachedItems = items;
   }
   notifyListeners();
