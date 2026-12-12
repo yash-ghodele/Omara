@@ -43,6 +43,6 @@ npm run test:e2e     # Playwright smoke tests across all site-map routes
 
 ## Project rules & memory
 
-- Read `CLAUDE.md` and `AGENTS.md` before making changes.
+- Read `CLAUDE.md`, `AGENTS.md`, and `docs/` (`PRD.md`, `DESIGN.md`, `PHASE_PLAN.md`) before making changes.
 - Live progress, open questions (`OQ-01`–`OQ-18`), confirmed business facts, copy bank, and architectural decisions live in `memory/`.
 - Never invent business facts or commit `.env` files. Missing facts use `TODO(OQ-xx)` placeholders tracked in `memory/progress.md`.

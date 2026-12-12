@@ -6,9 +6,9 @@ You are building the brand identity website for **Omara Home Furnishings** (Chha
 
 1. `memory/progress.md`: where the build stands and what's next
 2. `memory/open-questions.md`: facts that are still missing (never invent them)
-3. `PRD.md`: what to build and why
-4. `DESIGN.md`: how it looks and moves
-5. `PHASE_PLAN.md`: the current phase's tasks and its "done when"
+3. `docs/PRD.md`: what to build and why
+4. `docs/DESIGN.md`: how it looks and moves
+5. `docs/PHASE_PLAN.md`: the current phase's tasks and its "done when"
 6. `memory/brand.md`, `memory/business.md`, `memory/content.md`: as needed for the task
 7. `memory/decisions.md`: before changing anything already decided
 
