@@ -6,6 +6,8 @@ import { CookieNotice } from "@/components/CookieNotice";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { MotionProvider } from "@/components/MotionProvider";
+import { ShortlistProvider } from "@/components/ShortlistContext";
+import { ShortlistDrawer } from "@/components/ShortlistDrawer";
 import { WhatsAppFab } from "@/components/WhatsAppFab";
 import { siteConfig } from "@/content/site";
 
@@ -44,21 +46,24 @@ export default function RootLayout({
     <html lang="en" className={`${cormorant.variable} ${manrope.variable}`}>
       <body className="bg-ivory text-charcoal min-h-screen font-sans antialiased">
         <ConsentProvider>
-          <MotionProvider>
-            <a
-              href="#main-content"
-              className="focus:bg-ivory sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-teal-900"
-            >
-              Skip to content
-            </a>
-            <Header />
-            <main id="main-content" className="min-h-screen">
-              {children}
-            </main>
-            <Footer />
-            <WhatsAppFab />
-            <CookieNotice />
-          </MotionProvider>
+          <ShortlistProvider>
+            <MotionProvider>
+              <a
+                href="#main-content"
+                className="focus:bg-ivory sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-teal-900"
+              >
+                Skip to content
+              </a>
+              <Header />
+              <main id="main-content" className="min-h-screen">
+                {children}
+              </main>
+              <Footer />
+              <WhatsAppFab />
+              <ShortlistDrawer />
+              <CookieNotice />
+            </MotionProvider>
+          </ShortlistProvider>
         </ConsentProvider>
       </body>
     </html>

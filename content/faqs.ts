@@ -2,6 +2,23 @@ import type { FaqItem } from "./types";
 
 export const faqs: FaqItem[] = [
   {
+    id: "see-fabrics",
+    group: "ordering",
+    question: "Can I see fabrics before deciding?",
+    answer:
+      "Visit our showroom on Jalna Road, CIDCO to touch full-height curtains and room sets in person. TODO(OQ-11): Confirm whether home swatch visits are also offered.",
+    pendingQuestionId: "OQ-11",
+  },
+  {
+    id: "bedding-gifting",
+    group: "ordering",
+    question:
+      "Do you put together bedsheets and rugs for housewarmings or weddings?",
+    answer:
+      "Yes—bedsheets, quilts, rugs and cushion accents can be paired in our showroom for griha pravesh, Diwali, or wedding gifting. TODO(OQ-11): Confirm gift packaging options.",
+    pendingQuestionId: "OQ-11",
+  },
+  {
     id: "measure-at-home",
     group: "measurement",
     question: "Do you come home to measure?",
@@ -18,12 +35,26 @@ export const faqs: FaqItem[] = [
     pendingQuestionId: "OQ-11",
   },
   {
-    id: "areas-covered",
-    group: "delivery",
-    question: "Which areas of the city do you cover?",
+    id: "blinds-installation",
+    group: "measurement",
+    question: "Do you install curtain rods, ceiling tracks, and blinds?",
     answer:
-      "TODO(OQ-11): Confirm service coverage across Chhatrapati Sambhajinagar (Aurangabad) and surrounding areas.",
+      "TODO(OQ-11): Confirm hardware supply and installation scope for blinds, tracks, and rods.",
     pendingQuestionId: "OQ-11",
+  },
+  {
+    id: "curtain-wash-care",
+    group: "fabrics",
+    question: "How should sheer and blackout curtains be cleaned?",
+    answer:
+      "Gentle vacuuming keeps dust from settling into pleats; wash or dry-clean care depends on the specific weave and lining selected. Care instructions are provided with every fabric.",
+  },
+  {
+    id: "rug-care",
+    group: "fabrics",
+    question: "How do I maintain handwoven rugs and carpets?",
+    answer:
+      "Rotate rugs periodically for even light and foot traffic exposure, blot fresh spills promptly without rubbing, and use gentle suction vacuuming without stiff beater bars.",
   },
   {
     id: "protect-safety",
@@ -50,11 +81,27 @@ export const faqs: FaqItem[] = [
     pendingQuestionId: "OQ-03",
   },
   {
-    id: "see-fabrics",
-    group: "ordering",
-    question: "Can I see fabrics before deciding?",
+    id: "areas-covered",
+    group: "delivery",
+    question: "Which areas of the city do you cover?",
     answer:
-      "Visit our showroom on Jalna Road, CIDCO to feel styled room sets in person. TODO(OQ-11): Confirm whether home swatch visits are also offered.",
+      "TODO(OQ-11): Confirm service coverage across Chhatrapati Sambhajinagar (Aurangabad) and surrounding areas.",
+    pendingQuestionId: "OQ-11",
+  },
+  {
+    id: "delivery-charges",
+    group: "delivery",
+    question: "Are there separate delivery or fitting charges?",
+    answer:
+      "TODO(OQ-11): Confirm delivery and installation charge structure with Omara.",
     pendingQuestionId: "OQ-11",
   },
 ];
+
+export const faqGroupLabels: Record<FaqItem["group"], string> = {
+  ordering: "Ordering",
+  measurement: "Measurement & fitting",
+  fabrics: "Fabrics & care",
+  protect: "Omara Protect",
+  delivery: "Delivery",
+};

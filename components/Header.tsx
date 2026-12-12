@@ -3,15 +3,17 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { List } from "@phosphor-icons/react";
+import { Heart, List } from "@phosphor-icons/react";
 import { siteConfig } from "@/content/site";
 import { BrandMark } from "./BrandMark";
 import { MobileMenu } from "./MobileMenu";
+import { useShortlist } from "./ShortlistContext";
 
 export function Header() {
   const pathname = usePathname() || "/";
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { items, openDrawer } = useShortlist();
 
   const isHomeTop = pathname === "/" && !scrolled;
 
@@ -72,7 +74,28 @@ export function Header() {
             })}
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={openDrawer}
+              aria-label={`Shortlist (${items.length} items)`}
+              className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-medium tracking-wide transition-colors ${
+                isHomeTop
+                  ? "border-ivory/40 text-ivory hover:bg-teal-700/60"
+                  : "border-teal-900/25 text-teal-900 hover:bg-teal-100"
+              }`}
+            >
+              <Heart
+                size={16}
+                weight={items.length > 0 ? "fill" : "light"}
+                aria-hidden="true"
+              />
+              <span className="hidden sm:inline">Shortlist</span>
+              <span className="bg-gold-500/25 rounded-full px-1.5 py-0.5 text-[11px] font-semibold">
+                {items.length}
+              </span>
+            </button>
+
             <Link
               href="/book"
               className={`hidden min-h-11 items-center rounded-full px-5 py-2.5 text-sm font-medium tracking-wide transition-colors sm:inline-flex ${

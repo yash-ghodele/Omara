@@ -13,11 +13,44 @@ export type FabricMaterial =
 
 export type FabricStyle = "classic" | "modern" | "minimal" | "festive";
 
+export type ColourFamily =
+  | "Ivory & Cream"
+  | "Teal & Sage"
+  | "Warm Linen"
+  | "Antique Gold"
+  | "Charcoal & Stone";
+
+export type SwatchTone =
+  | "ivory"
+  | "linen"
+  | "teal-100"
+  | "teal-700"
+  | "teal-900"
+  | "gold-300"
+  | "gold-500"
+  | "stone"
+  | "charcoal";
+
 export type StudioLayerKey = "curtains" | "sofa" | "rug" | "bedding";
 
 export interface NavItem {
   label: string;
   href: string;
+}
+
+export interface RoomShowcase {
+  id: RoomId;
+  name: string;
+  subtitle: string;
+  categories: CategorySlug[];
+  placeholderNote: string;
+}
+
+export interface StoryMilestone {
+  phaseLabel: string;
+  title: string;
+  detail: string;
+  pendingQuestionId?: string;
 }
 
 export interface SiteConfig {
@@ -46,13 +79,27 @@ export interface SiteConfig {
   rebrandHeadline: string;
   rebrandCopy: string;
   rebrandCopyWithHistory: string;
+  protectHeadline: string;
+  protectHinglish: string;
+  protectSubline: string;
+  studioTeaserTitle: string;
+  studioTeaserSubline: string;
+  visitBandHeadline: string;
+  visitBandCopy: string;
   protectWarrantyYears: number | null; // Derived strictly from PROTECT_WARRANTY_YEARS
   primaryNav: NavItem[];
   footerLinks: NavItem[];
+  roomShowcases: RoomShowcase[];
+  storyMilestones: StoryMilestone[];
   agencyCredit: {
     label: string;
     shortName: string;
   };
+}
+
+export interface CategoryGuideItem {
+  title: string;
+  body: string;
 }
 
 export interface Category {
@@ -62,6 +109,8 @@ export interface Category {
   rooms: RoomId[];
   buyingGuideTitle: string;
   buyingGuidePoints: string[];
+  buyingGuideSections: CategoryGuideItem[];
+  faqIds: string[];
   placeholderImageNote: string; // TODO(OQ-13)
 }
 
@@ -71,8 +120,10 @@ export interface FabricItem {
   category: CategorySlug;
   rooms: RoomId[];
   material: FabricMaterial;
-  colourFamily: string;
+  colourFamily: ColourFamily;
   style: FabricStyle;
+  swatchTone: SwatchTone;
+  description: string;
   isPlaceholder: boolean; // TODO(OQ-13)
   priceFrom?: number; // TODO(OQ-09) omitted unless confirmed
 }

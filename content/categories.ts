@@ -7,10 +7,31 @@ export const categories: Category[] = [
     intro:
       "From airy sheers that soften morning light to blackouts for deep sleep, stitched to your window and fitted by our team.",
     rooms: ["living", "bedroom", "dining", "kids"],
-    buyingGuideTitle: "Curtain guide (Phase 2 editorial)",
+    buyingGuideTitle: "Curtains buying guide",
     buyingGuidePoints: [
-      "TODO(OQ-11): Measurement scope and fullness guidelines pending showroom confirmation.",
-      "Sheer vs blackout layering notes will expand here in Phase 2.",
+      "Pair daytime sheers with evening blackout linings for bedrooms and sunlit living rooms.",
+      "Choose pleat headings (eyelet, pinch pleat, or ripple fold) based on ceiling track or rod hardware.",
+      "TODO(OQ-11): Confirm complimentary home measurement and stitching turnaround times.",
+    ],
+    buyingGuideSections: [
+      {
+        title: "Sheer vs blackout vs dim-out",
+        body: "Sheers soften harsh glare while keeping daylight and privacy during the day. Blackout weaves block light and reduce heat for bedrooms, while dim-out fabrics offer softer darkening for living and dining spaces.",
+      },
+      {
+        title: "Measuring width and fullness",
+        body: "Tailored drapes need fullness—typically 2x to 2.5x the track or rod width—so the pleats hang naturally whether drawn open or closed. Our team checks exact window widths and sill clearances during a home visit (TODO OQ-11).",
+      },
+      {
+        title: "Hardware, pelmets, and ceiling tracks",
+        body: "Concealed ceiling tracks give floor-to-ceiling height in modern flats, whereas decorative rods work well over standard window frames. Hardware options are matched at your home measurement visit.",
+      },
+    ],
+    faqIds: [
+      "measure-at-home",
+      "stitching-lead-time",
+      "see-fabrics",
+      "curtain-wash-care",
     ],
     placeholderImageNote:
       "TODO(OQ-13): Awaiting showroom shoot curtain photography",
@@ -21,10 +42,23 @@ export const categories: Category[] = [
     intro:
       "Clean lines and easy control, for studies, kitchens and modern living rooms.",
     rooms: ["living", "dining", "bedroom"],
-    buyingGuideTitle: "Blinds guide (Phase 2 editorial)",
+    buyingGuideTitle: "Blinds buying guide",
     buyingGuidePoints: [
-      "TODO(OQ-11): Roller, Roman, and zebra blind hardware & installation notes pending confirmation.",
+      "Roller and zebra blinds suit compact windows, kitchens, and study nooks.",
+      "Roman blinds bring soft tailored folds where full curtains feel bulky.",
+      "TODO(OQ-11): Confirm hardware and installation scope for blinds.",
     ],
+    buyingGuideSections: [
+      {
+        title: "Roller, zebra, and Roman profiles",
+        body: "Roller blinds tuck neatly into window recesses; zebra blinds alternate sheer and opaque bands for quick light control; Roman blinds fold soft curtain fabric upward in crisp horizontal pleats.",
+      },
+      {
+        title: "Inside-recess vs outside-frame fit",
+        body: "An inside-recess mount keeps deep window sills clean and architectural, while an outside-frame mount minimises light gaps along the edges for bedrooms.",
+      },
+    ],
+    faqIds: ["measure-at-home", "blinds-installation", "see-fabrics"],
     placeholderImageNote:
       "TODO(OQ-13): Awaiting showroom shoot blinds photography",
   },
@@ -33,10 +67,22 @@ export const categories: Category[] = [
     name: "Rugs & carpets",
     intro: "The piece that pulls a room together, underfoot.",
     rooms: ["living", "bedroom", "dining"],
-    buyingGuideTitle: "Rug sizing guide (Phase 2 editorial)",
+    buyingGuideTitle: "Rugs & carpets buying guide",
     buyingGuidePoints: [
-      "Living and dining rug proportion notes will expand here in Phase 2.",
+      "Anchor living room seating so at least the front legs of the sofa rest on the rug.",
+      "Allow generous border clearance around dining chairs when pulled back.",
     ],
+    buyingGuideSections: [
+      {
+        title: "Choosing proportions for living rooms",
+        body: "A rug that is too small makes seating feel disconnected. Aim for a size wide enough to frame the sofa and side chairs with front legs resting comfortably on the pile.",
+      },
+      {
+        title: "Weave density and everyday care",
+        body: "Flat-woven cotton and low-pile blends handle high-traffic living and dining areas easily, while denser piles add warmth beside the bed.",
+      },
+    ],
+    faqIds: ["see-fabrics", "areas-covered", "rug-care"],
     placeholderImageNote:
       "TODO(OQ-13): Awaiting showroom shoot rug photography",
   },
@@ -45,10 +91,22 @@ export const categories: Category[] = [
     name: "Bedsheets & quilts",
     intro: "Bedding you'll want to come home to.",
     rooms: ["bedroom", "kids"],
-    buyingGuideTitle: "Bedding care guide (Phase 2 editorial)",
+    buyingGuideTitle: "Bedsheets & quilts buying guide",
     buyingGuidePoints: [
-      "Thread-count, weave, and seasonal quilt guidance will expand here in Phase 2.",
+      "Breathable combed cotton suits warm Deccan summers; layered quilts transition into cooler nights.",
+      "Match mattress depth (including topper thickness) before selecting fitted or ready sheet sizes.",
     ],
+    buyingGuideSections: [
+      {
+        title: "Weaves for year-round comfort",
+        body: "Crisp percale breathes easily in warm weather, while sateen weaves feel smoother and slightly heavier with a subtle sheen.",
+      },
+      {
+        title: "Sizing for deep mattresses and gifting",
+        body: "Ready bedsheet sets and coordinated quilts work cleanly for master suites, kids' rooms, and occasion gifting such as griha pravesh or weddings.",
+      },
+    ],
+    faqIds: ["see-fabrics", "areas-covered", "bedding-gifting"],
     placeholderImageNote:
       "TODO(OQ-13): Awaiting showroom shoot bedding photography",
   },
@@ -57,10 +115,22 @@ export const categories: Category[] = [
     name: "Sofa covers",
     intro: "A new sofa feeling, without a new sofa.",
     rooms: ["living"],
-    buyingGuideTitle: "Sofa cover guide (Phase 2 editorial)",
+    buyingGuideTitle: "Sofa covers buying guide",
     buyingGuidePoints: [
-      "Ready-fit vs tailored upholstery notes and Omara Protect pairing will expand here in Phase 2.",
+      "Choose textured upholstery weaves that resist pilling under daily family seating.",
+      "Pair light neutral sofa fabrics with Omara Protect to help spills wipe away cleanly.",
     ],
+    buyingGuideSections: [
+      {
+        title: "Refreshing existing seating",
+        body: "Tailored sofa covers and upholstery updates let you shift the tone of a living room—from dark to airy linen or deep teal—without replacing a sound frame.",
+      },
+      {
+        title: "Pairing with Omara Protect",
+        body: "Sofas see daily chai, coffee, and children's spills. An in-home Omara Protect treatment keeps liquids beading on the surface while preserving the fabric's hand-feel.",
+      },
+    ],
+    faqIds: ["protect-safety", "protect-feel", "measure-at-home"],
     placeholderImageNote:
       "TODO(OQ-13): Awaiting showroom shoot sofa cover photography",
   },
@@ -69,10 +139,18 @@ export const categories: Category[] = [
     name: "Decor",
     intro: "The finishing details: cushions, throws and accents.",
     rooms: ["living", "bedroom", "dining", "kids"],
-    buyingGuideTitle: "Styling accents guide (Phase 2 editorial)",
+    buyingGuideTitle: "Decor accents guide",
     buyingGuidePoints: [
-      "Pairing cushions, throws, and texture contrasts across room sets.",
+      "Mix 2–3 complementary textures (linen, velvet, silk-blend) within one calm colour story.",
+      "Use cushion proportions—square and lumbar—to break up long sofa runs.",
     ],
+    buyingGuideSections: [
+      {
+        title: "Layering cushions and throws",
+        body: "Start with solid linen or cotton bases matching your curtains, then add a single accent tone—such as antique gold or deep teal—for visual depth without clutter.",
+      },
+    ],
+    faqIds: ["see-fabrics", "areas-covered"],
     placeholderImageNote:
       "TODO(OQ-13): Awaiting showroom shoot decor photography",
   },

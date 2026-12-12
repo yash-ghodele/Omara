@@ -8,61 +8,75 @@ updated: 2026-12-12
 
 ## Current phase
 
-**Phase 1: Foundation** — complete locally on branch `phase-1-foundation` (awaiting Shubham's sign-off and push approval for Netlify deploy preview before Phase 2).
+**Phase 2: Core pages** — complete locally on branch `phase-2-core` (ready for Shubham's and Omara's design & copy review before Phase 3).
 
 ## Done
 
 - 2026-12-12: PRD, design spec, phase plan and memory files drafted (TCU).
-- 2026-12-12: Restructured workspace root (`memory/` moved to root; duplicate `Omara Website Kit/`, root `open-questions.md`, and loose root `Omara logo.png` cleaned up).
-- 2026-12-12: Phase 1 Foundation built on branch `phase-1-foundation`:
-  - Next.js `16.5.1` (App Router), React `19.3.1`, TypeScript strict, Tailwind CSS v4 (`app/tokens.css` & `app/globals.css`), ESLint, Prettier, Playwright (`1.66.0`).
-  - `next/font/google` (`Cormorant Garamond` 500/500 italic + `Manrope` 400/500/600).
-  - Global layout shell: `Header` (transparent over hero, ivory + gold hairline after 80 px scroll), full-screen `MobileMenu`, `Footer`, `WhatsAppFab` (`lib/whatsapp.ts`), `CookieNotice` + `ConsentContext`, `BrandMark` using the official Omara logo (`public/brand/omara-logo.png`, plus `app/icon.png`).
-  - Motion & utilities: `MotionProvider` (Lenis disabled under reduced motion), `Reveal`, `DrapeReveal`, `lib/useReducedMotion.ts`, `lib/analytics.ts`, `lib/whatsapp.ts`.
-  - Typed `content/` files (`types.ts`, `site.ts`, `categories.ts`, `fabrics.ts`, `rooms.ts`, `projects.ts`, `faqs.ts`, `services.ts`).
-  - All 15 site-map routes (`PRD.md` §7) + `not-found.tsx`, `sitemap.ts`, `robots.ts`, `netlify.toml`, `.env.example`, `README.md`.
-  - Verified: `typecheck`, `lint`, `build`, 46/46 Playwright E2E smoke tests (`1440 px` & `390 px`), keyboard focus rings, reduced motion, and mobile Lighthouse (`100` Perf / `100` A11y / `100` BP / `100` SEO, `0.8 s` LCP).
+- 2026-12-12: Phase 1 Foundation completed on `phase-1-foundation` (`8ff4fca` after `docs/` consolidation).
+- 2026-12-12: Phase 2 Core pages built on branch `phase-2-core`:
+  - **Shortlist store & responsive drawer:** `lib/shortlist.ts` (`localStorage` wrapped in `try/catch` + `useSyncExternalStore`), `ShortlistContext.tsx`, `ShortlistDrawer.tsx` (desktop right drawer / mobile bottom sheet, `"Send shortlist on WhatsApp"` via `waLink(..., "shortlist")`, `"Attach to booking"`), plus header & mobile menu shortlist counter triggers.
+  - **Home (`/`):** All 9 `DESIGN.md` §9.1 sections — Hero (`DrapeReveal`), Shop by room (4 room cards pre-linking to `/collections?room=...`), interactive `HomeStudioTeaser` (5-swatch radio group), Our range (6 category tiles: 3×2 desktop / horizontal snap-scroll mobile), Omara Protect band (`teal-900`, Hinglish line), Rebrand story (`OQ-06` "not shown" copy variant), Real homes & Google reviews placeholder strip, Instagram 6-post strip, and Visit showroom band.
+  - **Collections & Category pages (`/collections`, `/collections/[slug]`):** Sticky instant `FilterBar` (category, room, colour family, fabric, style; `md:sticky` so `390 px` mobile scrolls freely), `ProductCard` (`4:5`, shortlist heart, `"Request swatches at home"`), `CollectionGrid` (`2 / 3 / 4` columns), and 6 category pages with buying-guide and FAQ accordions.
+  - **Editorial & legal pages:** `/story` (`OQ-06` non-legacy timeline, values, gallery slots), `/services` (6 services with Phosphor Light icons + `"How it works"` accordions), `/visit` (map slot, hours/location table), `/faq` (5 grouped accordions), `/privacy` (DPDP Act 2023 structure), and `/terms` (custom tailoring + `PROTECT_WARRANTY_YEARS`-gated Protect terms).
+  - **Verified:** `typecheck`, `lint` (0 errors, 0 warnings), `build`, **52/52** Playwright E2E tests (`1440 px` & `390 px`), `390 px`/`1440 px` screenshots across all Phase 2 pages, keyboard & reduced-motion checks, and mobile Lighthouse (`99` Perf / `96` A11y / `100` BP / `100` SEO on `/`; `100 / 100 / 100 / 100` on `/collections/curtains`).
 
 ## In progress
 
-- Awaiting Shubham's review of the Phase 1 Walkthrough and permission to push `phase-1-foundation` for Netlify preview.
+- Awaiting Shubham's and Omara's design & copy review of Phase 2.
 
 ## Next
 
-1. Review Phase 1 Walkthrough and approve pushing `phase-1-foundation` / Netlify deploy preview.
-2. Collect blocking Phase 0/2 answers (`OQ-02` vector/palette lock, `OQ-05`, `OQ-13`, `OQ-15`, `OQ-17`).
-3. Kick off Phase 2 (Core pages) once Phase 1 is approved.
+1. Review Phase 2 Walkthrough and collect confirmed answers/assets for `OQ-02`, `OQ-05`, `OQ-06`, `OQ-07`, `OQ-13`, `OQ-17`.
+2. Proceed to **Phase 3: Interactive features** (full layered Room Studio + 1080×1350 share export, Omara Protect stain demo, Real Homes before/after slider, analytics event wiring) once Phase 2 is approved.
 
 ## Blockers
 
-- Vector logo files & palette lock confirmation (`OQ-02` — PNG logo integrated; SVG/AI & colour lock pending).
-- Showroom contact details, address pin, hours, phone, WhatsApp number (`OQ-05` — blocks Phase 2).
-- Product/fabric SKU list & showroom photography (`OQ-13` & `OQ-17` — blocks Phase 2).
-- Website budget/quote approval (`OQ-15` — blocks Phase 0 sign-off).
+- Showroom shoot & product photography (`OQ-13`, `OQ-17`) — neutral labelled `PlaceholderFrame` components are in place across Home, Collections, Story, and Visit until real files land in `public/`.
+- Confirmed showroom address, hours, phone, WhatsApp number (`OQ-05`).
+- Vector logo & palette lock confirmation (`OQ-02`).
+- Website budget/quote approval (`OQ-15`).
 
 ## Placeholders in the code (`TODO` list)
 
-- `TODO(OQ-02)`: Vector SVG logo and final palette lock — `public/brand/omara-logo.png`, `components/BrandMark.tsx`, `app/tokens.css`
-- `TODO(OQ-03)`: Omara Protect warranty years (`PROTECT_WARRANTY_YEARS` env unset, block hidden) — `.env.example`, `content/site.ts`, `content/faqs.ts`, `app/terms/page.tsx`
+### Visual & media placeholders (`PlaceholderFrame`)
+
+- **Home Hero showroom video loop (`TODO(OQ-17)`)** — `app/page.tsx` (`PlaceholderFrame` 3:2 dark surface)
+- **Home Shop by room 4 room-set cards (`TODO(OQ-17)`)** — `app/page.tsx` + `content/site.ts` (`roomShowcases`)
+- **Home Room Studio teaser preview panel (`Phase 3 asset pending`)** — `components/HomeStudioTeaser.tsx`
+- **Home Our range 6 category photos (`TODO(OQ-13)`)** — `app/page.tsx` + `content/categories.ts`
+- **Home Omara Protect stain-beading macro clip (`TODO(OQ-17)`)** — `app/page.tsx`
+- **Home Rebrand story showroom portrait (`TODO(OQ-17)`)** — `app/page.tsx`
+- **Home Real homes carousel & Google review strip (`TODO(OQ-10) / TODO(OQ-07)`)** — `app/page.tsx`
+- **Home Instagram 6-slot strip (`TODO(OQ-07)`)** — `app/page.tsx`
+- **Home & `/visit` Showroom Google Maps embed (`TODO(OQ-05)`)** — `app/page.tsx`, `app/visit/page.tsx`
+- **Collections & Category 12 placeholder fabric cards (`TODO(OQ-13)`)** — `components/ProductCard.tsx`, `content/fabrics.ts`
+- **Story founder/team portrait & 3 showroom gallery frames (`TODO(OQ-06) / TODO(OQ-17)`)** — `app/story/page.tsx`
+
+### Data & copy placeholders (`TODO(OQ-xx)`)
+
+- `TODO(OQ-02)`: Vector SVG logo & final palette lock — `public/brand/omara-logo.png`, `components/BrandMark.tsx`, `app/tokens.css`
+- `TODO(OQ-03)`: Omara Protect warranty years (`PROTECT_WARRANTY_YEARS` unset, block hidden) — `.env.example`, `content/site.ts`, `content/faqs.ts`, `app/terms/page.tsx`
 - `TODO(OQ-04)`: Omara Protect coating supplier, safety sheet, curing window — `content/faqs.ts`, `content/services.ts`
-- `TODO(OQ-05)`: Full street address, landmark, parking, Google Maps link, opening hours, weekly off, phone (`tel:`), WhatsApp number (`NEXT_PUBLIC_WHATSAPP_NUMBER`), email — `.env.example`, `lib/whatsapp.ts`, `content/site.ts`, `components/WhatsAppFab.tsx`, `components/MobileMenu.tsx`, `app/visit/page.tsx`, `app/privacy/page.tsx`
-- `TODO(OQ-06)`: `"Formerly Sheetal Decor"` gate (`showFormerBrand: false`), founding timeline, founder portrait — `content/site.ts`, `app/story/page.tsx`
-- `TODO(OQ-07)`: Confirmed Instagram handle (`@omara_homefurnishings` vs `@omara_furnishings`) and Google Business Profile link — `content/site.ts`
+- `TODO(OQ-05)`: Full street address, landmark, parking, Google Maps link, opening hours, weekly off, phone (`tel:`), WhatsApp number (`NEXT_PUBLIC_WHATSAPP_NUMBER`), email — `.env.example`, `lib/whatsapp.ts`, `content/site.ts`, `components/WhatsAppFab.tsx`, `components/MobileMenu.tsx`, `components/ShortlistDrawer.tsx`, `app/visit/page.tsx`, `app/privacy/page.tsx`
+- `TODO(OQ-06)`: `"Formerly Sheetal Decor"` gate (`showFormerBrand: false`), founding year & timeline origins, founder portrait — `content/site.ts`, `app/page.tsx`, `app/story/page.tsx`
+- `TODO(OQ-07)`: Confirmed Instagram handle and Google Business Profile link — `content/site.ts`, `app/page.tsx`
 - `TODO(OQ-08)`: Website lead owner and call-back SLA — `app/book/page.tsx`
-- `TODO(OQ-09)`: Optional `"from ₹X"` price bands (`priceFrom?: number` omitted) — `content/types.ts`, `content/fabrics.ts`
-- `TODO(OQ-10)`: Real-home project photography and consented customer quotes — `content/projects.ts`, `app/homes/page.tsx`, `app/homes/[slug]/page.tsx`
-- `TODO(OQ-11)`: Home measurement fee/scope, city coverage, stitching/fitting turnaround, home swatch service — `content/categories.ts`, `content/faqs.ts`, `content/services.ts`, `app/services/page.tsx`
-- `TODO(OQ-13)`: Fabric/product SKUs and showroom photography — `content/categories.ts`, `content/fabrics.ts`, `app/collections/page.tsx`
+- `TODO(OQ-09)`: Optional `"from ₹X"` price bands (`priceFrom?: number` omitted; `"Get a quote"` shown) — `content/types.ts`, `content/fabrics.ts`, `components/ProductCard.tsx`
+- `TODO(OQ-10)`: Real-home project photography and consented customer quotes — `content/projects.ts`, `app/page.tsx`, `app/homes/page.tsx`, `app/homes/[slug]/page.tsx`
+- `TODO(OQ-11)`: Home measurement fee/scope, city coverage, stitching/fitting turnaround, home swatch service — `content/categories.ts`, `content/faqs.ts`, `content/services.ts`, `app/services/page.tsx`, `app/terms/page.tsx`
+- `TODO(OQ-13)`: Fabric/product SKUs and showroom photography — `content/categories.ts`, `content/fabrics.ts`, `components/ProductCard.tsx`
 - `TODO(OQ-14)`: Trade programme terms — `app/trade/page.tsx`
 - `TODO(OQ-16)`: Legal entity name, GSTIN, privacy policy sign-off — `content/site.ts`, `app/privacy/page.tsx`, `app/terms/page.tsx`
 
 ## AI-generated assets in use
 
-_None in Phase 1. (`content/rooms.ts` flags `aiGenerated: true` for future Phase 3 Studio scenes once assets are added.)_
+_None in Phase 2. (`content/rooms.ts` flags `aiGenerated: true` for future Phase 3 Studio scenes once assets are added.)_
 
 ## Session log
 
-| Date       | Session summary                                                                                             | By                    |
-| ---------- | ----------------------------------------------------------------------------------------------------------- | --------------------- |
-| 2026-12-12 | Planning kit created                                                                                        | Claude (with Shubham) |
-| 2026-12-12 | Phase 1 Foundation built, verified (46/46 Playwright tests, Lighthouse 100/100/100/100), OG logo integrated | Antigravity           |
+| Date       | Session summary                                                                                                            | By                    |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------- | --------------------- |
+| 2026-12-12 | Planning kit created                                                                                                       | Claude (with Shubham) |
+| 2026-12-12 | Phase 1 Foundation built, verified (46/46 Playwright tests, Lighthouse 100/100/100/100), OG logo integrated                | Antigravity           |
+| 2026-12-12 | Phase 2 Core pages built & verified (52/52 Playwright tests, 390/1440 screenshots, Lighthouse 99–100 across Home/Category) | Antigravity           |

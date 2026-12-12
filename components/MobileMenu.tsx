@@ -2,11 +2,12 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
-import { Phone, WhatsappLogo, X } from "@phosphor-icons/react";
+import { Heart, Phone, WhatsappLogo, X } from "@phosphor-icons/react";
 import { siteConfig } from "@/content/site";
 import { track } from "@/lib/analytics";
 import { waLink } from "@/lib/whatsapp";
 import { BrandMark } from "./BrandMark";
+import { useShortlist } from "./ShortlistContext";
 
 interface MobileMenuProps {
   open: boolean;
@@ -16,6 +17,7 @@ interface MobileMenuProps {
 
 export function MobileMenu({ open, onClose, currentPath }: MobileMenuProps) {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const { items, openDrawer } = useShortlist();
 
   useEffect(() => {
     if (!open) return;
@@ -89,7 +91,7 @@ export function MobileMenu({ open, onClose, currentPath }: MobileMenuProps) {
               </li>
             );
           })}
-          <li className="pt-4">
+          <li className="flex flex-wrap items-center gap-3 pt-4">
             <Link
               href="/book"
               onClick={onClose}
@@ -97,6 +99,21 @@ export function MobileMenu({ open, onClose, currentPath }: MobileMenuProps) {
             >
               Book a home visit
             </Link>
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                openDrawer();
+              }}
+              className="border-gold-300/60 text-ivory inline-flex min-h-11 items-center gap-2 rounded-full border px-5 py-3 font-sans text-sm font-medium transition-colors hover:bg-teal-700"
+            >
+              <Heart
+                size={16}
+                weight={items.length > 0 ? "fill" : "light"}
+                aria-hidden="true"
+              />
+              Shortlist ({items.length})
+            </button>
           </li>
         </ul>
       </nav>
