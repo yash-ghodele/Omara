@@ -23,9 +23,9 @@ Produce an Implementation Plan artifact for Phase 1 exactly as defined in PHASE_
 
 STEP 3: BUILD (after approval)
 - Next.js (latest stable, App Router), React 19, TypeScript strict, Tailwind CSS v4, ESLint, Prettier, Playwright.
-- Fonts with next/font/google: Cormorant Garamond (500, 500 italic) and Manrope (400, 500, 600).
+- Fonts per DESIGN.md §12: Playfair Display Italic (next/font/google) and Lato 2.0 400/500/800/900 (next/font/local).
 - Theme tokens only: no hex values inside components.
-- Layout: Header (transparent over the hero, ivory with a gold hairline after 80 px of scroll, "Book a visit" pill), full-screen teal MobileMenu, Footer (teal-900, address, hours, contact, socials, "Built by The Creative Unit"), WhatsAppFab (uses lib/whatsapp.ts waLink(context)), cookie/consent notice.
+- Layout: Header (transparent over the hero, white with a hairline and teal wordmark after 80 px of scroll, "Book a visit" pill), full-screen teal MobileMenu, Footer (teal, address, hours, contact, socials, "Built by The Creative Unit"), WhatsAppFab (uses lib/whatsapp.ts waLink(context)), cookie/consent notice.
 - lib/analytics.ts with track(event, params) limited to the event names in PRD §12; lib/whatsapp.ts; a reduced-motion hook; Motion utilities for the section reveal and the signature "drape reveal" (clip-path opening from the centre) per DESIGN.md §5; Lenis smooth scroll switched off with prefers-reduced-motion.
 - Typed content/ files: site.ts, categories.ts, fabrics.ts, rooms.ts, projects.ts, faqs.ts, services.ts, types.ts. Use TODO(OQ-xx) placeholders for any fact that isn't confirmed in memory/business.md. Never invent phone numbers, address details, hours, prices, warranty years, names, reviews or project photos.
 - Create every route in PRD §7 with a simple branded placeholder section, plus not-found, sitemap.ts and robots.ts.
@@ -33,7 +33,7 @@ STEP 3: BUILD (after approval)
 
 STEP 4: VERIFY
 - npm run build, npm run lint and the Playwright smoke test (every route returns 200 and renders the header and footer) must pass.
-- Open the dev server in the browser and capture screenshots of Home and one inner page at 390 px and 1440 px; test the mobile menu, keyboard focus rings (2 px gold with ivory offset) and reduced motion.
+- Open the dev server in the browser and capture screenshots of Home and one inner page at 390 px and 1440 px; test the mobile menu, keyboard focus rings (2 px teal with white offset) and reduced motion.
 - Run Lighthouse on Home (mobile) and report the scores.
 
 STEP 5: HAND OFF
@@ -41,7 +41,7 @@ STEP 5: HAND OFF
 - Update memory/progress.md (done, next, blockers, every TODO(OQ-xx) placeholder with its file) and add new decisions to memory/decisions.md.
 - Commit on branch phase-1-foundation with conventional commit messages. Don't push or deploy until I say so.
 
-QUALITY BAR: this must feel like a quiet-luxury brand, not a template. Generous whitespace, thin serif display type, a 2 px corner radius, gold used only as an accent (never small gold text on ivory), and real attention to the mobile experience at 390 px.
+QUALITY BAR: this must feel like a quiet-luxury brand, not a template. Generous whitespace, Playfair Display italic headings in maroon with the gold gradient underline, rounded 16 px cards, gold used only as an accent (never as text on light backgrounds), and real attention to the mobile experience at 390 px.
 ```
 
 ---
@@ -58,10 +58,45 @@ Verify at 390 px and 1440 px with browser screenshots of every page, check keybo
 
 ---
 
+## Prompt 2.5: Design v2 re-skin (official brand guidelines), run before Phase 3
+
+Before pasting: put the brand guidelines PDF in the repo as `docs/OMARA_Brand_Guidelines.pdf`, and the Lato 2.0 woff2 files (Regular, Medium, ExtraBold, Black) in `public/fonts/`.
+
+```
+Phases 1 and 2 are built and approved on the v1 design. Omara has now supplied its official brand guidelines, and DESIGN.md has been rewritten as v2 (v1 is archived in archive/DESIGN_v1.md). The new design system must replace the old one everywhere before Phase 3.
+
+STEP 1: LOAD CONTEXT (no code yet)
+Read: AGENTS.md, CLAUDE.md, DESIGN.md (v2, all sections, especially §0, §3, §4, §5, §8, §12, §13), memory/brand.md, memory/decisions.md (D-12 to D-18), memory/open-questions.md (OQ-02b, OQ-19, OQ-20, OQ-21), memory/content.md, memory/progress.md. Open docs/OMARA_Brand_Guidelines.pdf and look at every page.
+Then reply with: every place in the current code that conflicts with v2 (tokens, fonts, radii, heading colours, components, copy), grouped by file, and your answers to the open questions you can't resolve (use the defaults in DESIGN.md §14).
+
+STEP 2: IMPLEMENTATION PLAN
+Write an Implementation Plan artifact that follows DESIGN.md §13 (steps 1–11) in order, names the files each step touches, and lists the screenshots you'll compare against the PDF. Wait for my approval.
+
+STEP 3: BUILD on branch design-v2
+- Replace the tokens and Tailwind theme with DESIGN.md §12 exactly, then remove every v1 token. Fonts per §12 (Lato local + Playfair italic).
+- Add the utilities: .title-underline, .stripe-divider, .duotone, .semicircle-amber, .panel-feature.
+- Restyle Header, MobileMenu, Footer, WhatsAppFab, buttons, chips, product cards, the shortlist drawer, review cards and form inputs per §8.
+- Pages: apply the §9 deltas (Home: values strip, Protect feature panel, double-stripe story band, duotone closing CTA; Story: the guidelines' vision, mission, "We strive to" and values text from memory/content.md; Trade becomes "For professionals" with 4 audience segments).
+- Logo: if no vector logo is in public/brand/, make a clean temporary SVG wordmark and logomark traced from the PDF, name them *-temp.svg, and list them in progress.md as waiting on OQ-02b.
+- Copy: remove anything loud or promotional, at most one Hinglish line per page, brand name written OMARA.
+- Contrast: yellow/amber never as text on light backgrounds; headings on light in maroon. Add axe checks to the Playwright suite.
+
+STEP 4: VERIFY
+- Search the code to confirm none of these remain: Cormorant, Manrope, #0F3D3E, #B8955A, ivory, linen, rounded-[2px].
+- npm run build, lint, Playwright + axe all pass.
+- Browser screenshots of every built page at 390 px and 1440 px, placed side by side with the matching guideline pages (colours, fonts, the underline, cards, stripe, duotone).
+- Lighthouse on Home (mobile).
+
+STEP 5: HAND OFF
+Walkthrough artifact with the before/after screenshots, the §13 "done when" checklist, and Lighthouse scores. Update memory/progress.md and memory/decisions.md (route choice for /trade). Commit on design-v2; don't merge until I approve.
+```
+
+---
+
 ## Prompt 3: Phase 3 (Interactive features)
 
 ```
-Phase 2 is approved. Re-read the memory files, then plan Phase 3 (Interactive features) as an Implementation Plan artifact. Wait for approval.
+Phase 2 and the design v2 re-skin are approved. Re-read the memory files and DESIGN.md v2 (§9 has the v2 specs for the Room Studio and Protect), then plan Phase 3 (Interactive features) as an Implementation Plan artifact. Wait for approval.
 
 1. Room Studio (/studio, PRD R20–R24, DESIGN.md §9.3): 4 scenes (living, bedroom, dining, kids) built from layered transparent images for curtains, sofa, rug and bedding. Swatch taps recolour or re-texture a layer using a luminance mask + multiply blend (Canvas 2D; PixiJS only if Canvas can't hit the target, and log that decision). Light toggle Morning/Evening/Night (sheers glow, blackout blocks). Save look → shortlist; Share → a 1080×1350 PNG with the room, chosen swatches and the Omara logo, plus "Created in Omara Room Studio"; Book this look → /book with the combination attached. Swatches are a labelled radio group (keyboard operable). Targets: swatch swap under 150 ms on a mid-range Android, first load under 1.5 MB, textures preloaded only for the active layer. If the real layer assets aren't in public/studio yet, build the engine with simple generated test layers and list the assets needed (sizes, format, layer names) in progress.md.
 2. Home Studio teaser using the same engine.

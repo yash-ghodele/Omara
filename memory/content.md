@@ -6,6 +6,24 @@ updated: 2026-12-12
 
 # Copy bank (draft)
 
+> v2 note (2026-12-12): the official brand guidelines are now the voice reference (`memory/brand.md`). Write the brand name as **OMARA**. Keep copy refined and minimal, never loud or promotional, with at most **one Hinglish line per page**. Where a line below breaks that rule, the guidelines win.
+
+## Story page (official text from the brand guidelines; use verbatim)
+
+- **Eyebrow:** PREMIUM INTERIOR DÉCOR
+- **About:** OMARA is a premium interior décor brand crafted for modern homes that seek elegance, comfort, and timeless aesthetics. From luxurious curtains and sophisticated bedsets to refined carpets and home styling essentials, OMARA transforms everyday spaces into beautifully curated living experiences.
+- **Vision:** To become a trusted premium home décor brand that inspires people to create warm, elegant, and aesthetically timeless living spaces.
+- **Mission:** OMARA aims to deliver premium-quality home décor products that combine comfort, luxury, and modern design while making sophisticated interiors accessible for every home.
+- **We strive to:** Create products with exceptional fabric quality and craftsmanship · Bring elegance and functionality together · Offer timeless designs that enhance modern lifestyles · Build long-lasting trust through quality and customer experience
+- **Values (cards):** Elegance: Every product is designed to add sophistication and beauty to interiors. · Comfort: We believe a beautiful home should also feel warm, cozy, and welcoming. · Quality Craftsmanship: Attention to detail and premium materials define every OMARA product. · Timeless Design: Our collections are created to stay stylish beyond trends. · Modern Luxury: Affordable luxury designed for contemporary homes and lifestyles.
+
+## For professionals page (draft)
+
+- **H1:** Made for people who make spaces beautiful.
+- **Segments:** Interior designers & stylists · Boutique hotels & luxury stays · Real estate staging · Home décor resellers
+- **Shared benefits (draft, confirm with Omara, OQ-14):** a curated premium range in one place · fabric sampling · made-to-measure stitching and fitting · a dedicated point of contact
+- **Form field:** You are… (Designer/stylist · Hotel/stay · Staging professional · Reseller · Other)
+
 Status: drafts by TCU. Shubham reviews them, then Omara approves. Facts marked TODO wait on the open questions.
 
 ## Brand lines (pick one for the hero, test the others in ads)

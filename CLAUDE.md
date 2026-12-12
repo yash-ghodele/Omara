@@ -33,7 +33,7 @@ npm run test:e2e   # Playwright smoke tests
 4. **No fake proof.** No invented reviews, testimonials, project photos or customer quotes. AI images are allowed only for Room Studio base scenes and abstract textures, and are recorded in `content/` with `aiGenerated: true`.
 5. **Tokens only.** Colours, fonts, radii and easing come from the Tailwind theme / `tokens.css`. No hex values in components.
 6. **Content lives in `content/`** (later the CMS adapter), never hard-coded inside components.
-7. **Mobile first, reduced motion always.** Every animation needs a `prefers-reduced-motion` version. Gold-500 is never used for small text on ivory.
+7. **Mobile first, reduced motion always.** Every animation needs a `prefers-reduced-motion` version. Yellow and amber are never text on light backgrounds (headings on light are maroon); follow the contrast table in DESIGN.md §3.4. The brand guidelines summary is in memory/brand.md and wins over any older note.
 8. **No discount or offer language** on brand pages unless Shubham asks for it in writing.
 9. **Secrets** only in environment variables / Netlify; never commit `.env`.
 10. Hinglish lines are written in Roman script, short and natural (see `memory/content.md`); don't machine-translate English copy into Hinglish.

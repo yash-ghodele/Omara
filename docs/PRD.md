@@ -46,14 +46,14 @@ Omara recently rebranded from its earlier Sheetal Decor / D'Decor-era identity. 
 
 ## 5. Audience
 
-| Persona                                | Who                                                              | Wants                                        | What the site must do                                                    |
-| -------------------------------------- | ---------------------------------------------------------------- | -------------------------------------------- | ------------------------------------------------------------------------ |
-| P1 · The home upgrader                 | Homeowner aged 30–50 in CSN, redoing a living room or bedroom    | Ideas, confidence, a trusted local store     | Inspire (Room Studio, lookbook), show range, book a visit                |
-| P2 · The new-flat family               | Just bought or is handing over a flat, furnishing it all at once | A single vendor, budget clarity, speed       | "Whole-home" package story, room-by-room checklist, visit booking        |
-| P3 · The interior designer / architect | Trade buyers who send clients                                    | Catalogue access, sampling, reliable fitting | Trade enquiry form, swatch request, fabric details                       |
-| P4 · The returning customer            | Bought from the store under its old name                         | Reassurance it's the same store              | Visible "Formerly Sheetal Decor" line (if approved, OQ-06), same address |
-| P5 · The Protect buyer                 | Has kids, pets or light fabrics; hates dry-cleaning              | Proof it works, warranty, price              | Interactive stain demo, FAQ, warranty terms, booking                     |
-| P6 · The gifter / occasion shopper     | Diwali, wedding, griha pravesh                                   | Bedsheets, quilts, rugs as gifts             | Occasion edits, WhatsApp order enquiry                                   |
+| Persona                                | Who                                                                                                                   | Wants                                        | What the site must do                                                    |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- | ------------------------------------------------------------------------ |
+| P1 · The home upgrader                 | Homeowner aged 25–45 in CSN (incl. newly married couples and modern urban families), redoing a living room or bedroom | Ideas, confidence, a trusted local store     | Inspire (Room Studio, lookbook), show range, book a visit                |
+| P2 · The new-flat family               | Just bought or is handing over a flat, furnishing it all at once                                                      | A single vendor, budget clarity, speed       | "Whole-home" package story, room-by-room checklist, visit booking        |
+| P3 · The interior designer / architect | Trade buyers who send clients                                                                                         | Catalogue access, sampling, reliable fitting | Trade enquiry form, swatch request, fabric details                       |
+| P4 · The returning customer            | Bought from the store under its old name                                                                              | Reassurance it's the same store              | Visible "Formerly Sheetal Decor" line (if approved, OQ-06), same address |
+| P5 · The Protect buyer                 | Has kids, pets or light fabrics; hates dry-cleaning                                                                   | Proof it works, warranty, price              | Interactive stain demo, FAQ, warranty terms, booking                     |
+| P6 · The gifter / occasion shopper     | Diwali, wedding, griha pravesh                                                                                        | Bedsheets, quilts, rugs as gifts             | Occasion edits, WhatsApp order enquiry                                   |
 
 Language: English first. Hindi (Hinglish) lines appear in the UI the same way they do in the reels. A full Hindi/Marathi toggle comes in Phase 4 (OQ-12).
 
@@ -76,7 +76,7 @@ Language: English first. Hindi (Hinglish) lines appear in the UI the same way th
 /homes/[slug]           Single project story
 /story                  Our story (rebrand, values, showroom, team)
 /services               Measurement, stitching, fitting, styling consult, whole-home package
-/trade                  For designers and architects
+/trade                  For professionals: designers & stylists, boutique hotels & luxury stays, staging professionals, resellers
 /visit                  Showroom: map, hours, directions, booking
 /book                   Book a home visit (multi-step form)
 /faq                    FAQs
@@ -148,12 +148,12 @@ Priority: **M** must have for launch · **S** should have · **C** could have (l
 
 ### 8.6 Real homes, story, services, trade
 
-| ID  | Requirement                                                                                                                 | Priority                       |
-| --- | --------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
-| R33 | Project stories: room, products used, before/after slider, customer quote (with consent)                                    | S (M if 3+ projects are ready) |
-| R34 | Our story: rebrand timeline, values, showroom gallery, team or founder (on camera content was a gap in the Instagram audit) | M                              |
-| R35 | Services: measurement, custom stitching, fitting/installation, styling consult, whole-home package, Protect                 | M                              |
-| R36 | Trade page: benefits, sampling, project support, trade enquiry form                                                         | S                              |
+| ID  | Requirement                                                                                                                                                                                                                                 | Priority                       |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| R33 | Project stories: room, products used, before/after slider, customer quote (with consent)                                                                                                                                                    | S (M if 3+ projects are ready) |
+| R34 | Our story: rebrand timeline, values, showroom gallery, team or founder (on camera content was a gap in the Instagram audit)                                                                                                                 | M                              |
+| R35 | Services: measurement, custom stitching, fitting/installation, styling consult, whole-home package, Protect                                                                                                                                 | M                              |
+| R36 | "For professionals" page: a segment per secondary audience (designers & stylists, boutique hotels & luxury stays, real estate staging, home décor resellers), benefits, sampling, project support, one enquiry form with a "You are…" field | S                              |
 
 ### 8.7 Booking and leads
 
@@ -184,20 +184,20 @@ Priority: **M** must have for launch · **S** should have · **C** could have (l
 
 Same core stack as the TCU website, so TCU maintains one way of building.
 
-| Layer          | Choice                                                                                                                                            |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Framework      | Next.js (current stable), App Router, React 19, TypeScript                                                                                        |
-| Styling        | Tailwind CSS v4 with the brand colours, type and spacing as theme tokens                                                                          |
-| Fonts          | `next/font/google`: Cormorant Garamond (display), Manrope (UI/body)                                                                               |
-| Motion         | Motion for React (`motion`) for reveals and transitions; Lenis for smooth scroll (switched off when reduced motion is on)                         |
-| Room Studio    | Pre-rendered layered images with CSS masks / `mix-blend-mode`, behind a Canvas 2D or PixiJS renderer if texture swaps need it. No heavy 3D for v1 |
-| Images / video | `next/image` (AVIF/WebP, set sizes); short muted MP4/WebM loops with posters, played only when on screen                                          |
-| Forms          | React Hook Form + Zod, sent by a Server Action                                                                                                    |
-| Leads          | n8n webhook → Google Sheet "Omara Leads" + alert to Omara                                                                                         |
-| CMS (Phase 4)  | Sanity (free tier), content kept in a typed adapter so components never change                                                                    |
-| Analytics      | GA4 (`@next/third-parties`), Meta Pixel, Microsoft Clarity (heatmaps)                                                                             |
-| Hosting        | Netlify with deploy previews per pull request                                                                                                     |
-| Code           | GitHub, ESLint, Prettier, Playwright smoke tests                                                                                                  |
+| Layer          | Choice                                                                                                                                                    |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Framework      | Next.js (current stable), App Router, React 19, TypeScript                                                                                                |
+| Styling        | Tailwind CSS v4 with the brand colours, type and spacing as theme tokens                                                                                  |
+| Fonts          | Playfair Display Italic (`next/font/google`) for headings; Lato 2.0 400/500/800/900 self-hosted (`next/font/local`) for UI/body, per the brand guidelines |
+| Motion         | Motion for React (`motion`) for reveals and transitions; Lenis for smooth scroll (switched off when reduced motion is on)                                 |
+| Room Studio    | Pre-rendered layered images with CSS masks / `mix-blend-mode`, behind a Canvas 2D or PixiJS renderer if texture swaps need it. No heavy 3D for v1         |
+| Images / video | `next/image` (AVIF/WebP, set sizes); short muted MP4/WebM loops with posters, played only when on screen                                                  |
+| Forms          | React Hook Form + Zod, sent by a Server Action                                                                                                            |
+| Leads          | n8n webhook → Google Sheet "Omara Leads" + alert to Omara                                                                                                 |
+| CMS (Phase 4)  | Sanity (free tier), content kept in a typed adapter so components never change                                                                            |
+| Analytics      | GA4 (`@next/third-parties`), Meta Pixel, Microsoft Clarity (heatmaps)                                                                                     |
+| Hosting        | Netlify with deploy previews per pull request                                                                                                             |
+| Code           | GitHub, ESLint, Prettier, Playwright smoke tests                                                                                                          |
 
 ### Project structure
 
@@ -252,7 +252,7 @@ Meta Pixel: `Lead` on bookings, `Contact` on WhatsApp clicks. UTM values are sto
 ## 13. Quality bars
 
 - **Performance:** Lighthouse 90+ (Performance, Accessibility, Best Practices, SEO) on Home, Studio, Protect, Book. The Studio loads its layer images lazily and stays under 1.5 MB on first view.
-- **Accessibility:** WCAG 2.1 AA. Gold is never used for small text on ivory (contrast too low); every interactive also works by keyboard; the Studio and stain demo have text alternatives.
+- **Accessibility:** WCAG 2.1 AA. Yellow/amber are never text on light backgrounds; headings on light are maroon (see DESIGN.md §3.4); every interactive also works by keyboard; the Studio and stain demo have text alternatives.
 - **Devices:** designed for phones first (most traffic will come from Instagram), tested on mid-range Android over 4G.
 - **Privacy:** consent before marketing pixels; lead data stored only in Omara's Google Sheet; a deletion contact in the privacy policy.
 

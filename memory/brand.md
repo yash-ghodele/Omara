@@ -1,63 +1,87 @@
 ---
 name: brand
-description: Omara brand identity: positioning, palette (proposed), typography, voice, imagery rules
+description: OMARA brand identity from the official guidelines: positioning, vision/mission, values, tone, audience, logo, palette, typography, imagery
 updated: 2026-12-12
+source: OMARA Brand Guidelines PDF (13 pages), received 2026-12-12
 ---
 
-# Omara brand identity
+# OMARA brand identity (official)
 
 ## Essence
 
-- **Name:** OMARA (logo set in caps; written "Omara" in running text)
-- **Category:** premium home furnishings + in-home styling and fabric care
-- **Promise (from the Instagram bio):** "Designed for homes with taste. Luxury furnishings & interior styling. Curated for refined living."
-- **Personality:** calm, assured, warm, tasteful, local and trusted. Never loud, never discount-led.
-- **Feeling to leave:** "My home can look like this, and these people will make it happen."
+- **Name:** OMARA (logo wordmark "ŌMĀRA" with macron bars; in text write OMARA or Omara)
+- **Positioning line:** Premium Interior Décor Brand
+- **Instagram bio promise (still in use):** "Designed for homes with taste. Luxury furnishings & interior styling. Curated for refined living."
+- **About:** a premium interior décor brand for modern homes that seek elegance, comfort and timeless aesthetics: luxurious curtains, sophisticated bedsets, refined carpets, home styling essentials; premium fabrics + thoughtful craftsmanship + contemporary design.
 
-## Positioning
+## Vision
 
-- Against Palette Furnishings (same city, "one vendor" claim): Omara wins on the depth of its premium range, a real showroom with styled room sets, measuring/stitching/fitting at home, and Omara Protect.
-- Against national brands and online stores: local, made to measure, fitted at your home, and someone you can call.
+To become a trusted premium home décor brand that inspires people to create warm, elegant, and aesthetically timeless living spaces.
 
-## Palette (PROPOSED: lock after sampling the logo, OQ-02)
+## Mission
 
-| Name         | Hex     | Role                                           |
-| ------------ | ------- | ---------------------------------------------- |
-| Deep teal    | #0F3D3E | Primary                                        |
-| Teal 700     | #1F5A5A | Hover/secondary dark                           |
-| Teal 100     | #DCE8E6 | Tints, selected states                         |
-| Antique gold | #B8955A | Accent (large type, rules, icons, seals, logo) |
-| Gold 300     | #D8C29A | Small text on teal                             |
-| Ivory        | #F6F1E7 | Background                                     |
-| Linen        | #D9CBB5 | Support neutral                                |
-| Charcoal     | #1E1E1C | Text                                           |
-| Stone        | #6B6760 | Secondary text                                 |
+OMARA aims to deliver premium-quality home décor products that combine comfort, luxury, and modern design while making sophisticated interiors accessible for every home.
 
-Proportion 60 / 30 / 10 (neutrals / teal / gold). The teal and gold come from the Omara Protect reels (technician polo, gold mist, end cards).
+## We strive to
 
-> **Note (`D:\Omara Guidelines.pdf`, 2026-12-12):** Client brand deck lists `#1B6163` (deep teal), `#DE981C` (amber gold), `#F8E203` (bright gold), `#8E2623` (burgundy), `#252422` (charcoal), `#FFFFFF` (white), and `Playfair Display` (italic) + `Lato`. Confirm with Shubham under `OQ-02` whether to keep the web's quiet-luxury `#0F3D3E`/`#B8955A`/`Cormorant Garamond` palette or align tokens to the brand PDF.
+- Create products with exceptional fabric quality and craftsmanship
+- Bring elegance and functionality together
+- Offer timeless designs that enhance modern lifestyles
+- Build long-lasting trust through quality and customer experience
 
-## Typography
+## Values
 
-- Display: **Cormorant Garamond** 500 (thin, elegant serif; matches the premium reel lettering)
-- UI/body: **Manrope** 400/500/600
-- Hinglish accent lines: Cormorant Garamond Italic
+| Value                 | Line                                                                     |
+| --------------------- | ------------------------------------------------------------------------ |
+| Elegance              | Every product is designed to add sophistication and beauty to interiors. |
+| Comfort               | We believe a beautiful home should also feel warm, cozy, and welcoming.  |
+| Quality Craftsmanship | Attention to detail and premium materials define every OMARA product.    |
+| Timeless Design       | Our collections are created to stay stylish beyond trends.               |
+| Modern Luxury         | Affordable luxury designed for contemporary homes and lifestyles.        |
 
-## Voice
+## Tone and voice
 
-- Short sentences. Sensory words about fabric: drape, weave, soft, light, falls, breathes.
-- English first; one Hinglish line per section at most, used as an accent (as in the reels): "Chai, coffee, paani. Sab phisal jaata hai."
-- Talk about the visitor's home, not about "our products".
-- Avoid: "best in town", "cheapest", "100% guaranteed", "never stain again" (overclaims), and discount language on brand pages.
+- Elegant · Modern · Premium · Warm · Trustworthy
+- **Do:** refined and minimal language; focus on comfort, luxury, aesthetics; speak emotionally about home spaces; premium and calm tone
+- **Don't:** loud or aggressive sales language; overcomplicated messaging; slang-heavy communication; sounding cheap or overly promotional
+- Hinglish: at most one accent line per page, never slangy
 
-## Imagery
+## Audience
 
-- Soft daylight and golden hour; warm-neutral grade. **No heavy yellow/golden grade** (the client rejected it on the Diwali reel).
-- Fabric macros, styled room sets, real homes, hands at work, the technician in a teal polo for Protect.
-- Avoid the stockroom/warehouse look, foreign-looking stock photos, and AI images with garbled text.
+- **Primary:** homeowners aged 25–45 · newly married couples · modern urban families · interior décor enthusiasts · premium lifestyle consumers
+- **Secondary:** interior designers & stylists · boutique hotels & luxury stays · real estate staging professionals · home décor resellers
+- **They appreciate:** elegant and aesthetic interiors; premium quality products; minimal yet luxurious styling; comfortable and functional living spaces; sophisticated modern lifestyles. "They value décor that reflects personality, warmth, and refined taste."
 
-## Signature devices
+## Logo versions
 
-- Drape reveal (clip-path opening from the centre, like curtains parting)
-- A gold thread line that stitches between sections
-- The "O" monogram for the loader, favicon and page veil
+- **Primary:** gold-gradient logomark (hexagon with a play-triangle in a ring, maroon ring with two side dots) above the wordmark (gold Ō, teal MĀRA), on white
+- **Secondary:** same lockup on maroon (gold mark, white ring, gold Ō, white MĀRA)
+- **Logomark:** mark alone (ink on gold / gold on dark)
+- **Wordmark:** ŌMĀRA alone, white on teal
+- Vector files and any horizontal lockup: still needed (OQ-02b)
+
+## Colour palette (official)
+
+| Hex                                                                      | Name        | Role                                         |
+| ------------------------------------------------------------------------ | ----------- | -------------------------------------------- |
+| #F8E203                                                                  | Gold yellow | Gradient start; text only on teal/maroon/ink |
+| #DE981C                                                                  | Gold amber  | Gradient end; decorative only                |
+| #1B6163                                                                  | Teal        | Primary                                      |
+| #8E2623                                                                  | Maroon      | Headings on light, borders, secondary        |
+| #252422                                                                  | Ink         | Text                                         |
+| #FFFFFF                                                                  | White       | Background                                   |
+| Gold gradient = #F8E203 → #DE981C (titles' underline, logo, highlights). |
+
+## Typography (official)
+
+- **Playfair Display Italic:** all headings
+- **Lato:** Regular / Medium / Black / Extrabold for body, labels, emphasis (self-host Lato 2.0 for Medium and Extrabold)
+
+## Visual language (from the guidelines' layouts)
+
+- Gold gradient underline under every title
+- Teal + yellow double vertical stripe between text and image columns
+- Teal duotone overlay on full-bleed photos (cover, closing)
+- Large rounded teal panels with yellow italic titles; off-white cards with thin maroon borders
+- Amber semicircle behind product cut-outs
+- Imagery: warm neutrals (cream, beige, taupe), bouclé, linen, velvet, soft daylight, brass accents
