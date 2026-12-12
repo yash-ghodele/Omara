@@ -1,0 +1,72 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@layer base {
+  html {
+    background-color: var(--omara-ivory);
+    color: var(--omara-charcoal);
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: var(--omara-ivory);
+    color: var(--omara-charcoal);
+    font-family: var(--font-sans);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--omara-teal-900);
+    color: var(--omara-ivory);
+  }
+
+  :where(
+    a,
+    button,
+    input,
+    select,
+    textarea,
+    summary,
+    [tabindex]
+  ):focus-visible {
+    outline: 2px solid var(--omara-gold-500);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--omara-ivory);
+  }
+}
+
+.omara-hairline {
+  border-color: rgb(184 149 90 / 0.4);
+}
+
+.omara-link-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.omara-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background-color: var(--omara-gold-500);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 400ms var(--ease-omara);
+}
+
+.omara-link-underline:hover::after,
+.omara-link-underline:focus-visible::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .omara-link-underline::after {
+    transition: none;
+  }
+}

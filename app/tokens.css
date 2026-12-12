@@ -1,0 +1,33 @@
+:root {
+  --omara-teal-900: #0f3d3e;
+  --omara-teal-700: #1f5a5a;
+  --omara-teal-100: #dce8e6;
+  --omara-gold-500: #b8955a;
+  --omara-gold-300: #d8c29a;
+  --omara-ivory: #f6f1e7;
+  --omara-linen: #d9cbb5;
+  --omara-charcoal: #1e1e1c;
+  --omara-stone: #6b6760;
+  --omara-error: #a3362b;
+}
+
+@theme {
+  --color-teal-900: #0f3d3e;
+  --color-teal-700: #1f5a5a;
+  --color-teal-100: #dce8e6;
+  --color-gold-500: #b8955a;
+  --color-gold-300: #d8c29a;
+  --color-ivory: #f6f1e7;
+  --color-linen: #d9cbb5;
+  --color-charcoal: #1e1e1c;
+  --color-stone: #6b6760;
+  --color-error: #a3362b;
+
+  --font-display: var(--font-cormorant), "Cormorant Garamond", serif;
+  --font-sans: var(--font-manrope), "Manrope", system-ui, sans-serif;
+
+  --radius-card: 2px;
+  --radius-pill: 999px;
+
+  --ease-omara: cubic-bezier(0.22, 1, 0.36, 1);
+}

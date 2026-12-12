@@ -16,46 +16,53 @@ Version v1.0 draft · 12 Dec 2026 · TCU
 
 ## 2. Colour
 
-| Token | Hex | Role | Notes |
-|---|---|---|---|
-| `--omara-teal-900` | `#0F3D3E` | Primary: header on dark sections, end cards, buttons | Main brand colour |
-| `--omara-teal-700` | `#1F5A5A` | Hover / secondary surfaces on dark | |
-| `--omara-teal-100` | `#DCE8E6` | Soft tint for chips and selected states | |
+| Token              | Hex       | Role                                                    | Notes                         |
+| ------------------ | --------- | ------------------------------------------------------- | ----------------------------- |
+| `--omara-teal-900` | `#0F3D3E` | Primary: header on dark sections, end cards, buttons    | Main brand colour             |
+| `--omara-teal-700` | `#1F5A5A` | Hover / secondary surfaces on dark                      |                               |
+| `--omara-teal-100` | `#DCE8E6` | Soft tint for chips and selected states                 |                               |
 | `--omara-gold-500` | `#B8955A` | Accent: hairline rules, numbers, icons, seals, the logo | Large text or decoration only |
-| `--omara-gold-300` | `#D8C29A` | Gold on dark teal for small text | Passes contrast on teal-900 |
-| `--omara-ivory` | `#F6F1E7` | Page background | |
-| `--omara-linen` | `#D9CBB5` | Cards, dividers, secondary background | |
-| `--omara-charcoal` | `#1E1E1C` | Body text on light | |
-| `--omara-stone` | `#6B6760` | Secondary text | |
-| `--omara-error` | `#A3362B` | Form errors | |
+| `--omara-gold-300` | `#D8C29A` | Gold on dark teal for small text                        | Passes contrast on teal-900   |
+| `--omara-ivory`    | `#F6F1E7` | Page background                                         |                               |
+| `--omara-linen`    | `#D9CBB5` | Cards, dividers, secondary background                   |                               |
+| `--omara-charcoal` | `#1E1E1C` | Body text on light                                      |                               |
+| `--omara-stone`    | `#6B6760` | Secondary text                                          |                               |
+| `--omara-error`    | `#A3362B` | Form errors                                             |                               |
 
 **Proportion:** ~60% ivory/linen · ~30% teal · ~10% gold.
 
 **Contrast rules:**
+
 - Charcoal on ivory and ivory on teal-900 for all body text.
 - Gold-500 on ivory **fails** for small text: use it for ≥24 px display type, rules and icons only.
 - Gold-300 on teal-900 is fine for small labels.
 
 ```css
 :root {
-  --omara-teal-900:#0F3D3E; --omara-teal-700:#1F5A5A; --omara-teal-100:#DCE8E6;
-  --omara-gold-500:#B8955A; --omara-gold-300:#D8C29A;
-  --omara-ivory:#F6F1E7; --omara-linen:#D9CBB5;
-  --omara-charcoal:#1E1E1C; --omara-stone:#6B6760; --omara-error:#A3362B;
+  --omara-teal-900: #0f3d3e;
+  --omara-teal-700: #1f5a5a;
+  --omara-teal-100: #dce8e6;
+  --omara-gold-500: #b8955a;
+  --omara-gold-300: #d8c29a;
+  --omara-ivory: #f6f1e7;
+  --omara-linen: #d9cbb5;
+  --omara-charcoal: #1e1e1c;
+  --omara-stone: #6b6760;
+  --omara-error: #a3362b;
 }
 ```
 
 ## 3. Typography
 
-| Use | Font | Weight | Size (mobile → desktop) | Tracking |
-|---|---|---|---|---|
-| Display / H1 | Cormorant Garamond | 500 | 44 → 88 px, line-height 1.0 | -1% |
-| H2 | Cormorant Garamond | 500 | 32 → 56 px | -0.5% |
-| H3 | Manrope | 600 | 20 → 24 px | 0 |
-| Eyebrow / label | Manrope | 600, uppercase | 12 → 13 px | +14% |
-| Body | Manrope | 400 | 16 → 18 px, line-height 1.65 | 0 |
-| Small / meta | Manrope | 500 | 13 → 14 px | +2% |
-| Hinglish accent lines | Cormorant Garamond Italic | 500 | as H2 or body | 0 |
+| Use                   | Font                      | Weight         | Size (mobile → desktop)      | Tracking |
+| --------------------- | ------------------------- | -------------- | ---------------------------- | -------- |
+| Display / H1          | Cormorant Garamond        | 500            | 44 → 88 px, line-height 1.0  | -1%      |
+| H2                    | Cormorant Garamond        | 500            | 32 → 56 px                   | -0.5%    |
+| H3                    | Manrope                   | 600            | 20 → 24 px                   | 0        |
+| Eyebrow / label       | Manrope                   | 600, uppercase | 12 → 13 px                   | +14%     |
+| Body                  | Manrope                   | 400            | 16 → 18 px, line-height 1.65 | 0        |
+| Small / meta          | Manrope                   | 500            | 13 → 14 px                   | +2%      |
+| Hinglish accent lines | Cormorant Garamond Italic | 500            | as H2 or body                | 0        |
 
 - Thin serif lettering echoes the premium reel 2 look. Never ALL-CAPS serif.
 - Load only these weights with `next/font`; `display: swap`.
@@ -71,15 +78,15 @@ Version v1.0 draft · 12 Dec 2026 · TCU
 
 ## 5. Motion language
 
-| Pattern | Spec |
-|---|---|
-| Section reveal | Fade + 24 px rise, 600 ms, ease `[0.22, 1, 0.36, 1]`, children staggered 80 ms |
+| Pattern                  | Spec                                                                                          |
+| ------------------------ | --------------------------------------------------------------------------------------------- |
+| Section reveal           | Fade + 24 px rise, 600 ms, ease `[0.22, 1, 0.36, 1]`, children staggered 80 ms                |
 | Drape reveal (signature) | Hero and section images open like curtains: a clip-path wipe from the centre outwards, 900 ms |
-| Image parallax | Max 8% translate; off on mobile and with reduced motion |
-| Swatch swap (Studio) | Cross-fade 180 ms; no layout shift |
-| Hover on cards | Image scales 1.03, 400 ms; gold underline draws left→right |
-| Page transition | 300 ms ivory veil with the Omara monogram, only on route changes > 300 ms |
-| Smooth scroll | Lenis, lerp 0.1; off with `prefers-reduced-motion` |
+| Image parallax           | Max 8% translate; off on mobile and with reduced motion                                       |
+| Swatch swap (Studio)     | Cross-fade 180 ms; no layout shift                                                            |
+| Hover on cards           | Image scales 1.03, 400 ms; gold underline draws left→right                                    |
+| Page transition          | 300 ms ivory veil with the Omara monogram, only on route changes > 300 ms                     |
+| Smooth scroll            | Lenis, lerp 0.1; off with `prefers-reduced-motion`                                            |
 
 No bounce, no confetti, no flashing. Every animation has a reduced-motion version (instant or opacity-only).
 
@@ -100,23 +107,24 @@ No bounce, no confetti, no flashing. Every animation has a reduced-motion versio
 
 ## 8. Components
 
-| Component | Notes |
-|---|---|
-| Header | Transparent over the hero, ivory with a hairline after 80 px of scroll; logo left, nav centre (desktop), "Book a visit" pill right |
-| Mobile menu | Full-screen teal-900 panel; serif links 36 px; WhatsApp + call buttons at the bottom |
-| Buttons | Primary: teal-900 fill, ivory text, pill. Secondary: 1 px teal outline. On dark: ivory fill, teal text. Text link: gold underline animation |
-| Chips / filters | Linen fill, teal-100 when selected, with a counter |
-| Product card | 4:5 image, name (Manrope 600), fabric + colour meta, heart icon for the shortlist |
-| Shortlist drawer | Slides from the right (bottom sheet on mobile); thumbnails; "Send on WhatsApp" and "Attach to booking" |
-| Before/after slider | Drag handle with a gold ring; labels "Without Protect" / "With Omara Protect"; works with keyboard arrows |
-| Review card | Stars in gold, quote in serif italic, name + area of the city, Google logo per Google's display rules |
-| Booking wizard | 5 steps, progress bar of thin gold segments, one question per screen on mobile, back always available |
-| WhatsApp FAB | 56 px teal circle with a WhatsApp glyph, bottom right, above the cookie notice |
-| Footer | Teal-900; logo, address, hours, contact, socials, small map, "Built by The Creative Unit" |
+| Component           | Notes                                                                                                                                       |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Header              | Transparent over the hero, ivory with a hairline after 80 px of scroll; logo left, nav centre (desktop), "Book a visit" pill right          |
+| Mobile menu         | Full-screen teal-900 panel; serif links 36 px; WhatsApp + call buttons at the bottom                                                        |
+| Buttons             | Primary: teal-900 fill, ivory text, pill. Secondary: 1 px teal outline. On dark: ivory fill, teal text. Text link: gold underline animation |
+| Chips / filters     | Linen fill, teal-100 when selected, with a counter                                                                                          |
+| Product card        | 4:5 image, name (Manrope 600), fabric + colour meta, heart icon for the shortlist                                                           |
+| Shortlist drawer    | Slides from the right (bottom sheet on mobile); thumbnails; "Send on WhatsApp" and "Attach to booking"                                      |
+| Before/after slider | Drag handle with a gold ring; labels "Without Protect" / "With Omara Protect"; works with keyboard arrows                                   |
+| Review card         | Stars in gold, quote in serif italic, name + area of the city, Google logo per Google's display rules                                       |
+| Booking wizard      | 5 steps, progress bar of thin gold segments, one question per screen on mobile, back always available                                       |
+| WhatsApp FAB        | 56 px teal circle with a WhatsApp glyph, bottom right, above the cookie notice                                                              |
+| Footer              | Teal-900; logo, address, hours, contact, socials, small map, "Built by The Creative Unit"                                                   |
 
 ## 9. Page designs
 
 ### 9.1 Home
+
 1. **Hero:** full-bleed video of the showroom room set; H1 "Designed for homes with taste."; sub-line about the range and in-home service; CTAs "Explore collections" / "Book a home visit". A drape-reveal on load.
 2. **Shop by room:** 4 tall cards (Living, Bedroom, Dining, Kids); hover shows the categories in that room.
 3. **Room Studio teaser:** one room image, 5 swatches; tapping recolours the curtains; "Open Room Studio →".
@@ -128,11 +136,13 @@ No bounce, no confetti, no flashing. Every animation has a reduced-motion versio
 9. **Visit us:** map, hours, address, directions + WhatsApp buttons.
 
 ### 9.2 Collections (`/collections` and `/collections/[slug]`)
+
 - Sticky filter bar (category, room, colour family, fabric, style); results update instantly with a count.
 - Masonry-free grid: 2 columns on mobile, 3 on tablet, 4 on desktop.
 - Category pages open with an editorial header, a buying guide (accordion) and FAQs at the end.
 
 ### 9.3 Room Studio (`/studio`)
+
 - **Layout (mobile):** room canvas on top (3:2 rotated to 4:5 crop), layer tabs below (Curtains · Sofa · Rug · Bedding), a swatch rail below the tabs, actions in a sticky bottom bar (Save · Share · Book this look).
 - **Layout (desktop):** canvas on the left (2/3), panel on the right (1/3) with tabs, swatches, fabric details and actions.
 - **Scenes:** Living, Bedroom, Dining, Kids, switched with a thumbnail row.
@@ -142,6 +152,7 @@ No bounce, no confetti, no flashing. Every animation has a reduced-motion versio
 - **Empty / error states:** if a texture fails to load, keep the previous one and show a small toast.
 
 ### 9.4 Omara Protect (`/protect`)
+
 1. Hero (teal-900): macro of liquid beading; H1 "Fabric that stays new."; CTA "Book Protect".
 2. **Stain demo:** the visitor drags a chai cup over a fabric panel; the left half soaks in, the right half beads and rolls off; then a "wipe" gesture clears it. Keyboard alternative: buttons. Reduced-motion: a before/after slider.
 3. How it works: 4 steps with line icons.
@@ -150,6 +161,7 @@ No bounce, no confetti, no flashing. Every animation has a reduced-motion versio
 6. FAQs + the booking form.
 
 ### 9.5 Real homes, Story, Services, Trade, Visit, Book, FAQ
+
 - **Real homes:** editorial case layout: big hero, a "products used" list linked to collections, a before/after slider, a customer quote.
 - **Story:** a vertical timeline (founding → years as Sheetal Decor (if approved) → becoming Omara → today); values; showroom gallery; team/founder portrait.
 - **Services:** 6 service rows with an icon, a one-line promise and a "How it works" accordion.
@@ -169,10 +181,15 @@ No bounce, no confetti, no flashing. Every animation has a reduced-motion versio
 
 ```css
 @theme {
-  --color-teal-900:#0F3D3E; --color-teal-700:#1F5A5A; --color-teal-100:#DCE8E6;
-  --color-gold-500:#B8955A; --color-gold-300:#D8C29A;
-  --color-ivory:#F6F1E7; --color-linen:#D9CBB5;
-  --color-charcoal:#1E1E1C; --color-stone:#6B6760;
+  --color-teal-900: #0f3d3e;
+  --color-teal-700: #1f5a5a;
+  --color-teal-100: #dce8e6;
+  --color-gold-500: #b8955a;
+  --color-gold-300: #d8c29a;
+  --color-ivory: #f6f1e7;
+  --color-linen: #d9cbb5;
+  --color-charcoal: #1e1e1c;
+  --color-stone: #6b6760;
   --font-display: "Cormorant Garamond", serif;
   --font-sans: "Manrope", system-ui, sans-serif;
   --radius-card: 2px;
