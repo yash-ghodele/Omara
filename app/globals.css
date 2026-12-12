@@ -3,14 +3,14 @@
 
 @layer base {
   html {
-    background-color: var(--omara-ivory);
-    color: var(--omara-charcoal);
+    background-color: var(--omara-white);
+    color: var(--omara-ink);
     scroll-behavior: auto;
   }
 
   body {
-    background-color: var(--omara-ivory);
-    color: var(--omara-charcoal);
+    background-color: var(--omara-white);
+    color: var(--omara-ink);
     font-family: var(--font-sans);
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
@@ -19,8 +19,8 @@
   }
 
   ::selection {
-    background-color: var(--omara-teal-900);
-    color: var(--omara-ivory);
+    background-color: var(--omara-teal);
+    color: var(--omara-white);
   }
 
   :where(
@@ -32,19 +32,114 @@
     summary,
     [tabindex]
   ):focus-visible {
-    outline: 2px solid var(--omara-gold-500);
+    outline: 2px solid var(--omara-teal);
     outline-offset: 2px;
-    box-shadow: 0 0 0 2px var(--omara-ivory);
+    box-shadow: 0 0 0 2px var(--omara-white);
+  }
+
+  [data-surface="dark"]
+    :where(
+      a,
+      button,
+      input,
+      select,
+      textarea,
+      summary,
+      [tabindex]
+    ):focus-visible {
+    outline: 2px solid var(--omara-yellow);
+    outline-offset: 2px;
+    box-shadow: none;
   }
 }
 
-.omara-hairline {
-  border-color: rgb(184 149 90 / 0.4);
+.bg-gold-gradient {
+  background-image: var(--omara-gold);
+}
+
+.title-underline {
+  height: 3px;
+  width: min(100%, 280px);
+  background-image: var(--omara-gold);
+  border-radius: 999px;
+}
+
+@media (min-width: 768px) {
+  .title-underline {
+    width: min(100%, 340px);
+  }
+}
+
+.stripe-divider {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  height: 12px;
+}
+
+.stripe-divider > span:first-child {
+  flex: 1;
+  height: 8px;
+  background-color: var(--omara-teal);
+}
+
+.stripe-divider > span:last-child {
+  width: 72px;
+  height: 4px;
+  align-self: center;
+  background-color: var(--omara-yellow);
+}
+
+@media (min-width: 1024px) {
+  .stripe-divider {
+    flex-direction: row;
+    width: 24px;
+    height: auto;
+    min-height: 100%;
+  }
+
+  .stripe-divider > span:first-child {
+    flex: none;
+    width: 16px;
+    height: auto;
+  }
+
+  .stripe-divider > span:last-child {
+    width: 8px;
+    height: auto;
+    align-self: stretch;
+  }
+}
+
+.duotone {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--omara-teal);
+}
+
+.duotone-overlay {
+  position: absolute;
+  inset: 0;
+  background-color: var(--omara-duotone);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.semicircle-amber {
+  position: absolute;
+  border-radius: 9999px;
+  background-color: var(--omara-amber);
+  pointer-events: none;
+}
+
+.panel-feature {
+  background-color: var(--omara-teal);
+  border-top-left-radius: 40px;
+  border-top-right-radius: 40px;
 }
 
 .omara-link-underline {
   position: relative;
-  display: inline-block;
 }
 
 .omara-link-underline::after {
@@ -53,8 +148,8 @@
   left: 0;
   right: 0;
   bottom: -2px;
-  height: 1px;
-  background-color: var(--omara-gold-500);
+  height: 2px;
+  background-image: var(--omara-gold);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 400ms var(--ease-omara);

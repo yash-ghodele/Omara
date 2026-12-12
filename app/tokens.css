@@ -1,33 +1,42 @@
 :root {
-  --omara-teal-900: #0f3d3e;
-  --omara-teal-700: #1f5a5a;
-  --omara-teal-100: #dce8e6;
-  --omara-gold-500: #b8955a;
-  --omara-gold-300: #d8c29a;
-  --omara-ivory: #f6f1e7;
-  --omara-linen: #d9cbb5;
-  --omara-charcoal: #1e1e1c;
-  --omara-stone: #6b6760;
-  --omara-error: #a3362b;
+  --omara-yellow: #f8e203;
+  --omara-amber: #de981c;
+  --omara-teal: #1b6163;
+  --omara-maroon: #8e2623;
+  --omara-ink: #252422;
+  --omara-white: #ffffff;
+  --omara-teal-700: #154d4f;
+  --omara-teal-50: #e8f0f0;
+  --omara-maroon-50: #f6eceb;
+  --omara-offwhite: #f7f5f0;
+  --omara-sand: #efe9df;
+  --omara-stone: #6e6a63;
+  --omara-line: rgba(37, 36, 34, 0.14);
+  --omara-gold: linear-gradient(90deg, #f8e203 0%, #de981c 100%);
+  --omara-duotone: rgba(27, 97, 99, 0.82);
 }
 
 @theme {
-  --color-teal-900: #0f3d3e;
-  --color-teal-700: #1f5a5a;
-  --color-teal-100: #dce8e6;
-  --color-gold-500: #b8955a;
-  --color-gold-300: #d8c29a;
-  --color-ivory: #f6f1e7;
-  --color-linen: #d9cbb5;
-  --color-charcoal: #1e1e1c;
-  --color-stone: #6b6760;
-  --color-error: #a3362b;
+  --color-yellow: #f8e203;
+  --color-amber: #de981c;
+  --color-teal: #1b6163;
+  --color-teal-700: #154d4f;
+  --color-teal-50: #e8f0f0;
+  --color-maroon: #8e2623;
+  --color-maroon-50: #f6eceb;
+  --color-ink: #252422;
+  --color-offwhite: #f7f5f0;
+  --color-sand: #efe9df;
+  --color-stone: #6e6a63;
+  --color-line: rgba(37, 36, 34, 0.14);
 
-  --font-display: var(--font-cormorant), "Cormorant Garamond", serif;
-  --font-sans: var(--font-manrope), "Manrope", system-ui, sans-serif;
+  --font-display: var(--font-display), "Playfair Display", Georgia, serif;
+  --font-sans: var(--font-sans), "Lato", system-ui, sans-serif;
 
-  --radius-card: 2px;
-  --radius-pill: 999px;
+  --radius-card: 16px;
+  --radius-panel: 40px;
+  --radius-media: 12px;
+  --radius-input: 12px;
 
   --ease-omara: cubic-bezier(0.22, 1, 0.36, 1);
 }
