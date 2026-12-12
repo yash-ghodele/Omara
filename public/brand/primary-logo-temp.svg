@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" fill="none">
+  <defs>
+    <linearGradient id="omaraGoldFull" x1="120" y1="10" x2="240" y2="115" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8E203"/>
+      <stop offset="100%" stop-color="#DE981C"/>
+    </linearGradient>
+    <linearGradient id="omaraGoldO2" x1="10" y1="138" x2="78" y2="206" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8E203"/>
+      <stop offset="100%" stop-color="#DE981C"/>
+    </linearGradient>
+  </defs>
+  <!-- Top logomark -->
+  <circle cx="180" cy="60" r="50" stroke="#8E2623" stroke-width="3"/>
+  <circle cx="131" cy="60" r="3.5" fill="#8E2623"/>
+  <circle cx="229" cy="60" r="3.5" fill="#8E2623"/>
+  <circle cx="180" cy="60" r="42" fill="url(#omaraGoldFull)"/>
+  <polygon points="180,28 208,44 208,76 180,92 152,76 152,44" fill="#FFFFFF"/>
+  <polygon points="173,47 193,60 173,73" fill="url(#omaraGoldFull)"/>
+  <!-- Wordmark -->
+  <path d="M13 136C27 125 57 125 71 136" stroke="#8E2623" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="42" cy="174" r="24" stroke="url(#omaraGoldO2)" stroke-width="13"/>
+  <path d="M84 200V147H99L117 180L135 147H150V200H136V169L121 196H113L98 169V200H84Z" fill="#1B6163"/>
+  <path d="M161 200L183 147H198L220 200H205L200 187H181L176 200H161ZM185 175H196L190.5 160L185 175Z" fill="#1B6163"/>
+  <rect x="232" y="130" width="44" height="6" rx="2" fill="#8E2623"/>
+  <path d="M230 200V147H256C269 147 277 154 277 165C277 174 271 180 262 182L278 200H262L248 183H244V200H230ZM244 172H255C261 172 264 169 264 165C264 160 261 158 255 158H244V172Z" fill="#1B6163"/>
+  <path d="M286 200L308 147H323L345 200H330L325 187H306L301 200H286ZM310 175H321L315.5 160L310 175Z" fill="#1B6163"/>
+</svg>

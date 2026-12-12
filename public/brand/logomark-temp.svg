@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="omaraGoldMark" x1="12" y1="12" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8E203"/>
+      <stop offset="100%" stop-color="#DE981C"/>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="54" stroke="#8E2623" stroke-width="3"/>
+  <circle cx="8" cy="60" r="4" fill="#8E2623"/>
+  <circle cx="112" cy="60" r="4" fill="#8E2623"/>
+  <circle cx="60" cy="60" r="45" fill="url(#omaraGoldMark)"/>
+  <polygon points="60,26 90,43 90,77 60,94 30,77 30,43" fill="#FFFFFF"/>
+  <polygon points="52,46 74,60 52,74" fill="url(#omaraGoldMark)"/>
+</svg>

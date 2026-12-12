@@ -2,36 +2,62 @@ import Image from "next/image";
 
 interface BrandMarkProps {
   tone?: "dark" | "light";
-  size?: "header" | "footer";
+  variant?: "wordmark" | "primary" | "logomark";
+  priority?: boolean;
 }
 
 /**
- * Official Omara Home Furnishings logo lockup.
- * On dark teal surfaces (Hero top, MobileMenu, Footer), wraps in an ivory plate so the
- * original teal/black/gold artwork preserves full contrast without altering brand colours.
+ * Temporary traced SVG lockups from OMARA Brand Guidelines PDF (TODO OQ-02b).
+ * Replace src paths with official supplied SVG vectors once received.
  */
-export function BrandMark({ tone = "dark", size = "header" }: BrandMarkProps) {
-  const heightClass =
-    size === "footer" ? "h-14 w-auto sm:h-16" : "h-10 w-auto sm:h-11";
-
-  const logo = (
-    <Image
-      src="/brand/omara-logo.png"
-      alt="Omara Home Furnishings"
-      width={1000}
-      height={587}
-      priority={size === "header"}
-      className={`${heightClass} object-contain`}
-    />
-  );
-
-  if (tone === "light") {
+export function BrandMark({
+  tone = "dark",
+  variant = "wordmark",
+  priority = false,
+}: BrandMarkProps) {
+  if (variant === "logomark") {
     return (
-      <span className="border-gold-500/40 bg-ivory inline-flex items-center rounded-[2px] border px-3 py-1.5 shadow-xs">
-        {logo}
-      </span>
+      <Image
+        src="/brand/logomark-temp.svg"
+        alt="OMARA logomark"
+        width={40}
+        height={40}
+        priority={priority}
+        className="h-9 w-9 object-contain"
+      />
     );
   }
 
-  return <span className="inline-flex items-center">{logo}</span>;
+  if (variant === "primary") {
+    const src =
+      tone === "light"
+        ? "/brand/primary-logo-light-temp.svg"
+        : "/brand/primary-logo-temp.svg";
+    return (
+      <Image
+        src={src}
+        alt="OMARA Home Furnishings"
+        width={180}
+        height={110}
+        priority={priority}
+        className="h-24 w-auto object-contain"
+      />
+    );
+  }
+
+  const wordmarkSrc =
+    tone === "light"
+      ? "/brand/wordmark-white-temp.svg"
+      : "/brand/wordmark-temp.svg";
+
+  return (
+    <Image
+      src={wordmarkSrc}
+      alt="OMARA Home Furnishings"
+      width={150}
+      height={40}
+      priority={priority}
+      className="h-7 w-[108px] object-contain sm:h-8 sm:w-[126px]"
+    />
+  );
 }
