@@ -43,7 +43,7 @@ test.describe("Phase 2 core pages & interactive flows", () => {
 
     await page.reload({ waitUntil: "networkidle" });
     const shortlistButton = page.getByRole("button", {
-      name: /Shortlist \(1 items\)/i,
+      name: /Shortlist 1 items/i,
     });
     await expect(shortlistButton).toBeVisible();
 

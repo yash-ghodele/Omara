@@ -11,20 +11,21 @@ import {
 } from "@phosphor-icons/react/dist/ssr";
 import { Accordion } from "@/components/Accordion";
 import { Reveal } from "@/components/Reveal";
+import { SectionTitle } from "@/components/SectionTitle";
 import { services } from "@/content/services";
 import type { ServiceItem } from "@/content/types";
 
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "In-home measurement, custom stitching, fitting, interior styling, whole-home furnishing, and Omara Protect in Chhatrapati Sambhajinagar.",
+    "In-home measurement, custom stitching, fitting, interior styling, whole-home furnishing, and OMARA Protect in Chhatrapati Sambhajinagar.",
 };
 
 function ServiceIcon({ icon }: { icon: ServiceItem["icon"] }) {
   const props = {
     size: 24,
     weight: "light" as const,
-    className: "text-teal-900",
+    className: "text-teal",
     "aria-hidden": true as const,
   };
   switch (icon) {
@@ -47,14 +48,13 @@ export default function ServicesPage() {
   return (
     <div className="mx-auto max-w-[1320px] px-5 pt-32 pb-24 md:px-10 md:pt-40 lg:px-16 lg:pb-32">
       <Reveal>
-        <div className="border-gold-500/40 border-b pb-10">
-          <p className="text-xs font-semibold tracking-[0.14em] text-teal-900 uppercase">
-            Services
-          </p>
-          <h1 className="font-display text-charcoal mt-4 max-w-3xl text-[44px] leading-none font-medium tracking-[-0.01em] md:text-[72px] lg:text-[88px]">
-            Measured, stitched, and fitted at home.
-          </h1>
-          <p className="text-stone mt-5 max-w-2xl text-base leading-[1.65] md:text-lg">
+        <div className="border-line border-b pb-10">
+          <SectionTitle
+            as="h1"
+            eyebrow="Services"
+            title="Measured, stitched, and fitted at home."
+          />
+          <p className="text-ink mt-6 max-w-2xl text-base leading-[1.65] md:text-lg">
             From a single window blind to a whole-home handover, one local team
             handles guidance, tailoring, hardware fitting, and fabric care
             across Chhatrapati Sambhajinagar (Aurangabad).
@@ -62,16 +62,16 @@ export default function ServicesPage() {
           <div className="mt-7 flex flex-wrap gap-3">
             <Link
               href="/book"
-              className="text-ivory inline-flex min-h-11 items-center gap-2 rounded-full bg-teal-900 px-6 py-3 text-sm font-medium transition-colors hover:bg-teal-700"
+              className="bg-teal inline-flex min-h-12 items-center gap-2 rounded-full px-7 py-3 text-sm font-extrabold tracking-[0.04em] text-white transition-colors hover:bg-teal-700"
             >
               Book a home visit
               <ArrowRight size={15} weight="light" aria-hidden="true" />
             </Link>
             <Link
               href="/protect"
-              className="inline-flex min-h-11 items-center rounded-full border border-teal-900 px-6 py-3 text-sm font-medium text-teal-900 transition-colors hover:bg-teal-100"
+              className="border-teal text-teal inline-flex min-h-12 items-center rounded-full border-[1.5px] px-7 py-3 text-sm font-extrabold tracking-[0.04em] transition-colors hover:bg-teal-50"
             >
-              Explore Omara Protect
+              Explore OMARA Protect
             </Link>
           </div>
         </div>
@@ -81,18 +81,18 @@ export default function ServicesPage() {
         {services.map((service) => (
           <section
             key={service.id}
-            className="border-gold-500/40 bg-linen/25 rounded-[2px] border p-6 md:p-8"
+            className="border-maroon bg-offwhite rounded-2xl border-[1.5px] p-6 md:p-8"
           >
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
               <div className="flex items-start gap-4 lg:col-span-5">
-                <span className="border-gold-500/50 bg-ivory inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border">
+                <span className="border-line inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border bg-white">
                   <ServiceIcon icon={service.icon} />
                 </span>
                 <div>
-                  <h2 className="font-display text-charcoal text-3xl font-medium">
+                  <h2 className="font-display text-teal text-3xl font-medium italic">
                     {service.title}
                   </h2>
-                  <p className="text-stone mt-2 text-sm leading-relaxed">
+                  <p className="text-ink mt-2 text-sm leading-relaxed">
                     {service.promise}
                   </p>
                 </div>

@@ -7,7 +7,7 @@ import { projects } from "@/content/projects";
 export const metadata: Metadata = {
   title: "Real Homes",
   description:
-    "Styled rooms and furnishing installations across Chhatrapati Sambhajinagar (Aurangabad) by Omara Home Furnishings.",
+    "Styled rooms and furnishing installations across Chhatrapati Sambhajinagar (Aurangabad) by OMARA Home Furnishings.",
 };
 
 export default function HomesPage() {
@@ -23,18 +23,18 @@ export default function HomesPage() {
           <Link
             key={project.slug}
             href={`/homes/${project.slug}`}
-            className="group border-gold-500/40 bg-linen/35 hover:bg-linen/60 rounded-[2px] border p-6 transition-colors"
+            className="group border-sand bg-sand/45 hover:bg-sand/75 rounded-2xl border p-6 transition-colors"
           >
-            <p className="text-stone text-xs font-semibold tracking-[0.14em] uppercase">
+            <p className="text-stone text-xs font-extrabold tracking-[0.14em] uppercase">
               {project.area}
             </p>
-            <h2 className="font-display text-charcoal mt-2 text-2xl font-medium group-hover:text-teal-900">
+            <h2 className="font-display text-maroon group-hover:text-teal mt-2 text-2xl font-medium italic">
               {project.title}
             </h2>
             <p className="text-stone mt-3 text-sm">{project.summary}</p>
-            <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.08em] text-teal-900 uppercase">
+            <span className="text-teal mt-4 inline-flex items-center gap-1.5 text-xs font-extrabold tracking-[0.08em] uppercase">
               View project slot
-              <ArrowRight size={14} weight="light" aria-hidden="true" />
+              <ArrowRight size={14} weight="regular" aria-hidden="true" />
             </span>
           </Link>
         ))}

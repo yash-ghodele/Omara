@@ -4,7 +4,7 @@ import { PageShell } from "@/components/PageShell";
 export const metadata: Metadata = {
   title: "Book a Home Visit",
   description:
-    "Schedule an in-home measurement, styling consultation, or Omara Protect appointment in Chhatrapati Sambhajinagar (Aurangabad).",
+    "Schedule an in-home measurement, styling consultation, or OMARA Protect appointment in Chhatrapati Sambhajinagar (Aurangabad).",
 };
 
 export default function BookPage() {

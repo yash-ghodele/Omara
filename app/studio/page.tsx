@@ -6,7 +6,7 @@ import { studioScenes, studioTextures } from "@/content/rooms";
 export const metadata: Metadata = {
   title: "Room Studio",
   description:
-    "Mix fabrics, switch between morning, evening and night light, and save your room look with Omara Room Studio.",
+    "Mix fabrics, switch between morning, evening and night light, and save your room look with OMARA Room Studio.",
 };
 
 export default function StudioPage() {
@@ -24,9 +24,9 @@ export default function StudioPage() {
           {studioScenes.map((scene) => (
             <div
               key={scene.id}
-              className="border-gold-500/40 bg-linen/35 overflow-hidden rounded-[2px] border"
+              className="border-line bg-offwhite overflow-hidden rounded-2xl border p-3"
             >
-              <div className="relative aspect-[3/2] w-full">
+              <div className="relative aspect-[3/2] w-full overflow-hidden rounded-xl">
                 <Image
                   src={scene.baseImageSrc}
                   alt={`${scene.name} Room Studio base scene`}
@@ -35,15 +35,15 @@ export default function StudioPage() {
                   className="object-cover"
                 />
               </div>
-              <div className="p-5">
-                <p className="text-xs font-semibold tracking-[0.14em] text-teal-900 uppercase">
+              <div className="px-2 pt-4 pb-2">
+                <p className="text-teal text-xs font-extrabold tracking-[0.12em] uppercase">
                   Scene
                 </p>
-                <h2 className="font-display text-charcoal mt-2 text-2xl font-medium">
+                <h2 className="font-display text-maroon mt-1.5 text-2xl font-medium italic">
                   {scene.name}
                 </h2>
-                <p className="text-stone mt-2 text-sm">{scene.subtitle}</p>
-                <p className="text-stone mt-4 text-xs">
+                <p className="text-ink mt-2 text-sm">{scene.subtitle}</p>
+                <p className="text-stone mt-3 text-xs font-medium">
                   Layers: {scene.layers.join(" · ")}
                 </p>
               </div>
@@ -52,16 +52,16 @@ export default function StudioPage() {
         </div>
 
         <div>
-          <p className="text-xs font-semibold tracking-[0.14em] text-teal-900 uppercase">
+          <p className="text-teal text-xs font-extrabold tracking-[0.12em] uppercase">
             Fabric texture library
           </p>
           <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
             {studioTextures.map((tex) => (
               <div
                 key={tex.material}
-                className="border-gold-500/40 bg-ivory overflow-hidden rounded-[2px] border"
+                className="border-line overflow-hidden rounded-2xl border bg-white p-2.5"
               >
-                <div className="relative aspect-square w-full">
+                <div className="relative aspect-square w-full overflow-hidden rounded-xl">
                   <Image
                     src={tex.src}
                     alt={tex.label}
@@ -70,7 +70,7 @@ export default function StudioPage() {
                     className="object-cover"
                   />
                 </div>
-                <p className="text-charcoal p-3 text-xs font-medium">
+                <p className="text-ink px-1 pt-3 pb-1 text-xs font-extrabold">
                   {tex.label}
                 </p>
               </div>
