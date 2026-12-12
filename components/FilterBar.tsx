@@ -36,11 +36,11 @@ const ROOM_OPTIONS: { value: RoomId | "all"; label: string }[] = [
 
 const COLOUR_OPTIONS: (ColourFamily | "all")[] = [
   "all",
-  "Ivory & Cream",
+  "White & Cream",
   "Teal & Sage",
-  "Warm Linen",
-  "Antique Gold",
-  "Charcoal & Stone",
+  "Warm Sand",
+  "Amber Gold",
+  "Ink & Stone",
 ];
 
 const MATERIAL_OPTIONS: { value: FabricMaterial | "all"; label: string }[] = [
@@ -79,7 +79,7 @@ export function FilterBar({
   return (
     <div
       aria-label="Collection filters"
-      className="border-gold-500/40 bg-ivory/95 z-20 rounded-[2px] border p-4 backdrop-blur-sm md:sticky md:top-[74px] md:p-5"
+      className="border-line z-20 rounded-2xl border bg-white/95 p-4 backdrop-blur-sm md:sticky md:top-[74px] md:p-5"
     >
       {!hideCategoryFilter && (
         <div className="mb-4 flex flex-wrap gap-2">
@@ -87,10 +87,10 @@ export function FilterBar({
             type="button"
             onClick={() => onChange({ ...filters, category: "all" })}
             aria-pressed={filters.category === "all"}
-            className={`min-h-11 rounded-full px-4 py-2 text-xs font-semibold tracking-wide transition-colors ${
+            className={`min-h-11 rounded-full border px-4 py-2 text-xs font-extrabold tracking-[0.04em] transition-colors ${
               filters.category === "all"
-                ? "text-ivory bg-teal-900"
-                : "bg-linen/60 text-charcoal hover:bg-teal-100"
+                ? "border-teal bg-teal text-white"
+                : "border-line bg-offwhite text-ink hover:bg-teal-50"
             }`}
           >
             All categories
@@ -103,10 +103,10 @@ export function FilterBar({
                 type="button"
                 onClick={() => onChange({ ...filters, category: cat.slug })}
                 aria-pressed={active}
-                className={`min-h-11 rounded-full px-4 py-2 text-xs font-semibold tracking-wide transition-colors ${
+                className={`min-h-11 rounded-full border px-4 py-2 text-xs font-extrabold tracking-[0.04em] transition-colors ${
                   active
-                    ? "bg-teal-100 text-teal-900 ring-1 ring-teal-900/30"
-                    : "bg-linen/60 text-charcoal hover:bg-teal-100"
+                    ? "border-teal bg-teal text-white"
+                    : "border-line bg-offwhite text-ink hover:bg-teal-50"
                 }`}
               >
                 {cat.name}
@@ -118,7 +118,7 @@ export function FilterBar({
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <label className="flex flex-col gap-1">
-          <span className="text-stone text-[11px] font-semibold tracking-[0.12em] uppercase">
+          <span className="text-stone text-[11px] font-extrabold tracking-[0.12em] uppercase">
             Room
           </span>
           <select
@@ -126,7 +126,7 @@ export function FilterBar({
             onChange={(e) =>
               onChange({ ...filters, room: e.target.value as RoomId | "all" })
             }
-            className="border-gold-500/40 bg-ivory text-charcoal min-h-11 rounded-[2px] border px-3 text-sm"
+            className="border-line text-ink min-h-11 rounded-xl border bg-white px-3 text-sm"
           >
             {ROOM_OPTIONS.map((opt) => (
               <option key={opt.value} value={opt.value}>
@@ -137,7 +137,7 @@ export function FilterBar({
         </label>
 
         <label className="flex flex-col gap-1">
-          <span className="text-stone text-[11px] font-semibold tracking-[0.12em] uppercase">
+          <span className="text-stone text-[11px] font-extrabold tracking-[0.12em] uppercase">
             Colour family
           </span>
           <select
@@ -148,7 +148,7 @@ export function FilterBar({
                 colourFamily: e.target.value as ColourFamily | "all",
               })
             }
-            className="border-gold-500/40 bg-ivory text-charcoal min-h-11 rounded-[2px] border px-3 text-sm"
+            className="border-line text-ink min-h-11 rounded-xl border bg-white px-3 text-sm"
           >
             {COLOUR_OPTIONS.map((opt) => (
               <option key={opt} value={opt}>
@@ -159,7 +159,7 @@ export function FilterBar({
         </label>
 
         <label className="flex flex-col gap-1">
-          <span className="text-stone text-[11px] font-semibold tracking-[0.12em] uppercase">
+          <span className="text-stone text-[11px] font-extrabold tracking-[0.12em] uppercase">
             Fabric
           </span>
           <select
@@ -170,7 +170,7 @@ export function FilterBar({
                 material: e.target.value as FabricMaterial | "all",
               })
             }
-            className="border-gold-500/40 bg-ivory text-charcoal min-h-11 rounded-[2px] border px-3 text-sm"
+            className="border-line text-ink min-h-11 rounded-xl border bg-white px-3 text-sm"
           >
             {MATERIAL_OPTIONS.map((opt) => (
               <option key={opt.value} value={opt.value}>
@@ -181,7 +181,7 @@ export function FilterBar({
         </label>
 
         <label className="flex flex-col gap-1">
-          <span className="text-stone text-[11px] font-semibold tracking-[0.12em] uppercase">
+          <span className="text-stone text-[11px] font-extrabold tracking-[0.12em] uppercase">
             Style
           </span>
           <select
@@ -192,7 +192,7 @@ export function FilterBar({
                 style: e.target.value as FabricStyle | "all",
               })
             }
-            className="border-gold-500/40 bg-ivory text-charcoal min-h-11 rounded-[2px] border px-3 text-sm"
+            className="border-line text-ink min-h-11 rounded-xl border bg-white px-3 text-sm"
           >
             {STYLE_OPTIONS.map((opt) => (
               <option key={opt.value} value={opt.value}>
@@ -203,10 +203,15 @@ export function FilterBar({
         </label>
       </div>
 
-      <div className="border-gold-500/30 mt-4 flex flex-wrap items-center justify-between gap-3 border-t pt-3">
-        <p aria-live="polite" className="text-stone text-xs font-medium">
+      <div className="border-line mt-4 flex flex-wrap items-center justify-between gap-3 border-t pt-3">
+        <p
+          aria-live="polite"
+          className="text-stone inline-flex items-center gap-2 text-xs font-medium"
+        >
           Showing{" "}
-          <span className="font-semibold text-teal-900">{totalCount}</span>{" "}
+          <span className="bg-teal text-yellow inline-flex items-center rounded-full px-2.5 py-0.5 font-extrabold">
+            {totalCount}
+          </span>{" "}
           {totalCount === 1 ? "fabric" : "fabrics"}
         </p>
 
@@ -214,7 +219,7 @@ export function FilterBar({
           <button
             type="button"
             onClick={onReset}
-            className="min-h-11 px-2 text-xs font-semibold tracking-wide text-teal-900 underline underline-offset-4 hover:text-teal-700"
+            className="text-teal min-h-11 px-2 text-xs font-extrabold tracking-[0.04em] underline underline-offset-4 hover:text-teal-700"
           >
             Clear all filters
           </button>

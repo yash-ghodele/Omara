@@ -34,7 +34,8 @@ export function WhatsAppFab() {
           track("whatsapp_click", { page: pathname, context: pageContext })
         }
         aria-label={`Chat on WhatsApp about ${pageContext}`}
-        className={`border-gold-500/60 text-ivory fixed right-5 z-30 inline-flex h-14 w-14 items-center justify-center rounded-full border bg-teal-900 shadow-lg transition-transform duration-300 hover:scale-105 hover:bg-teal-700 ${offsetBottom}`}
+        data-surface="dark"
+        className={`bg-teal hover:ring-yellow fixed right-5 z-30 inline-flex h-14 w-14 items-center justify-center rounded-full text-white shadow-[0_12px_32px_rgba(37,36,34,0.14)] transition-all duration-300 hover:bg-teal-700 hover:ring-2 ${offsetBottom}`}
       >
         <WhatsappLogo size={26} weight="light" aria-hidden="true" />
       </a>
@@ -48,16 +49,13 @@ export function WhatsAppFab() {
       {noticeOpen && (
         <div
           role="status"
-          className="border-gold-500/40 bg-ivory text-charcoal max-w-xs rounded-[2px] border p-3 text-xs shadow-md"
+          className="border-line text-ink max-w-xs rounded-2xl border bg-white p-3.5 text-xs shadow-[0_12px_32px_rgba(37,36,34,0.14)]"
         >
           <div className="flex items-start justify-between gap-3">
             <p className="leading-relaxed">
               WhatsApp number pending confirmation (TODO OQ-05). You can leave a
               request via{" "}
-              <Link
-                href="/book"
-                className="font-semibold text-teal-900 underline"
-              >
+              <Link href="/book" className="text-teal font-extrabold underline">
                 Book a visit
               </Link>
               .
@@ -66,7 +64,7 @@ export function WhatsAppFab() {
               type="button"
               onClick={() => setNoticeOpen(false)}
               aria-label="Dismiss WhatsApp notice"
-              className="text-stone hover:text-charcoal inline-flex h-8 w-8 shrink-0 items-center justify-center"
+              className="text-stone hover:text-ink inline-flex h-8 w-8 shrink-0 items-center justify-center"
             >
               <X size={16} weight="light" aria-hidden="true" />
             </button>
@@ -75,13 +73,14 @@ export function WhatsAppFab() {
       )}
       <button
         type="button"
+        data-surface="dark"
         onClick={() => {
           track("whatsapp_click", { page: pathname, context: pageContext });
           setNoticeOpen((prev) => !prev);
         }}
         aria-label={`WhatsApp enquiry for ${pageContext}`}
         aria-expanded={noticeOpen}
-        className="border-gold-500/60 text-ivory inline-flex h-14 w-14 items-center justify-center rounded-full border bg-teal-900 shadow-lg transition-colors hover:bg-teal-700"
+        className="bg-teal hover:ring-yellow inline-flex h-14 w-14 items-center justify-center rounded-full text-white shadow-[0_12px_32px_rgba(37,36,34,0.14)] transition-all hover:bg-teal-700 hover:ring-2"
       >
         <WhatsappLogo size={26} weight="light" aria-hidden="true" />
       </button>

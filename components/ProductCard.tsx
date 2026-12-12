@@ -19,8 +19,8 @@ export function ProductCard({ item }: ProductCardProps) {
   const swatchRequestUrl = waLink(`swatches for ${item.name}`);
 
   return (
-    <article className="group border-gold-500/40 bg-ivory hover:bg-linen/25 flex flex-col rounded-[2px] border transition-colors">
-      <div className="relative overflow-hidden rounded-t-[2px]">
+    <article className="group border-line hover:bg-offwhite/60 flex flex-col rounded-2xl border bg-white p-3 transition-colors">
+      <div className="relative overflow-hidden rounded-xl">
         <div className="transition-transform duration-400 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100">
           <PlaceholderFrame
             aspect="4/5"
@@ -49,10 +49,10 @@ export function ProductCard({ item }: ProductCardProps) {
               ? `Remove ${item.name} from shortlist`
               : `Add ${item.name} to shortlist`
           }
-          className={`absolute top-3 right-3 inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors ${
+          className={`absolute top-2.5 right-2.5 inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors ${
             saved
-              ? "text-ivory border-teal-900 bg-teal-900"
-              : "border-gold-500/50 bg-ivory/90 hover:bg-ivory text-teal-900"
+              ? "border-teal bg-teal text-white"
+              : "border-line text-teal bg-white/95 hover:bg-teal-50"
           }`}
         >
           <Heart
@@ -63,26 +63,28 @@ export function ProductCard({ item }: ProductCardProps) {
         </button>
       </div>
 
-      <div className="flex flex-1 flex-col justify-between p-4">
+      <div className="flex flex-1 flex-col justify-between px-1 pt-4 pb-1">
         <div>
           <div className="flex items-center justify-between gap-2">
-            <p className="text-stone text-xs font-medium tracking-[0.02em] capitalize">
+            <p className="text-stone text-xs font-medium capitalize">
               {item.material} &middot; {item.style}
             </p>
             <span
               title={item.colourFamily}
               aria-hidden="true"
-              className={`border-gold-500/60 h-4 w-4 shrink-0 rounded-full border ${SWATCH_BG_CLASS[item.swatchTone]}`}
+              className={`border-line h-4 w-4 shrink-0 rounded-full border ${SWATCH_BG_CLASS[item.swatchTone]}`}
             />
           </div>
 
-          <h3 className="text-charcoal mt-1.5 font-sans text-base leading-snug font-semibold">
+          <h3 className="text-ink mt-1.5 font-sans text-base leading-snug font-extrabold">
             {item.name}
           </h3>
-          <p className="text-stone mt-1 text-xs">{item.colourFamily}</p>
+          <p className="text-stone mt-1 text-xs font-medium">
+            {item.colourFamily}
+          </p>
         </div>
 
-        <div className="border-gold-500/30 mt-4 space-y-2 border-t pt-3">
+        <div className="border-line mt-4 space-y-2 border-t pt-3">
           <div className="flex items-center justify-between gap-2">
             <button
               type="button"
@@ -100,12 +102,12 @@ export function ProductCard({ item }: ProductCardProps) {
                 }
                 openDrawer();
               }}
-              className="omara-link-underline min-h-11 py-2 text-left text-xs font-semibold tracking-[0.06em] text-teal-900 uppercase"
+              className="omara-link-underline text-teal min-h-11 py-2 text-left text-xs font-extrabold tracking-[0.04em] uppercase"
             >
               {saved ? "View in shortlist" : "Add to shortlist"}
             </button>
 
-            <span className="text-stone text-xs">Get a quote</span>
+            <span className="text-stone text-xs font-medium">Get a quote</span>
           </div>
 
           {swatchRequestUrl ? (
@@ -119,7 +121,7 @@ export function ProductCard({ item }: ProductCardProps) {
                   context: `swatches:${item.id}`,
                 })
               }
-              className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full border border-teal-900/30 px-3 py-2 text-xs font-medium text-teal-900 transition-colors hover:bg-teal-100"
+              className="border-teal text-teal inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full border-[1.5px] px-3 py-2 text-xs font-extrabold tracking-[0.03em] transition-colors hover:bg-teal-50"
             >
               <Swatches size={15} weight="light" aria-hidden="true" />
               Request swatches at home
@@ -127,7 +129,7 @@ export function ProductCard({ item }: ProductCardProps) {
           ) : (
             <Link
               href={`/book?swatch=${encodeURIComponent(item.id)}`}
-              className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full border border-teal-900/30 px-3 py-2 text-xs font-medium text-teal-900 transition-colors hover:bg-teal-100"
+              className="border-teal text-teal inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full border-[1.5px] px-3 py-2 text-xs font-extrabold tracking-[0.03em] transition-colors hover:bg-teal-50"
             >
               <Swatches size={15} weight="light" aria-hidden="true" />
               Request swatches at home

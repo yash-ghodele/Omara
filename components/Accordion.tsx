@@ -32,7 +32,7 @@ export function Accordion({
   };
 
   return (
-    <div className="divide-gold-500/40 border-gold-500/40 divide-y border-y">
+    <div className="divide-line border-line divide-y border-y">
       {items.map((item) => {
         const isOpen = openIds.includes(item.id);
         const panelId = `accordion-panel-${item.id}`;
@@ -47,14 +47,14 @@ export function Accordion({
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => toggle(item.id)}
-                className="flex min-h-12 w-full items-center justify-between gap-4 py-4 text-left transition-colors hover:text-teal-900"
+                className="hover:text-teal flex min-h-12 w-full items-center justify-between gap-4 py-4 text-left transition-colors"
               >
-                <span className="text-charcoal font-sans text-base font-semibold md:text-lg">
+                <span className="text-ink font-sans text-base font-extrabold md:text-lg">
                   {item.title}
                 </span>
                 <span
                   aria-hidden="true"
-                  className="border-gold-500/40 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-teal-900"
+                  className="border-teal/35 text-teal inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border"
                 >
                   {isOpen ? (
                     <Minus size={16} weight="light" />
@@ -76,7 +76,7 @@ export function Accordion({
                 {item.body}
               </p>
               {item.meta ? (
-                <p className="mt-2 text-xs font-medium text-teal-900">
+                <p className="text-teal mt-2 text-xs font-medium">
                   {item.meta}
                 </p>
               ) : null}

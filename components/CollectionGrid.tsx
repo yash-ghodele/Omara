@@ -9,11 +9,11 @@ interface CollectionGridProps {
 export function CollectionGrid({ items, onReset }: CollectionGridProps) {
   if (items.length === 0) {
     return (
-      <div className="border-gold-500/40 bg-linen/30 rounded-[2px] border p-10 text-center">
-        <p className="font-display text-charcoal text-3xl font-medium">
+      <div className="border-line bg-offwhite rounded-2xl border p-10 text-center">
+        <p className="font-display text-maroon text-3xl font-medium italic">
           No fabrics match that combination yet.
         </p>
-        <p className="text-stone mt-2 text-sm">
+        <p className="text-ink mt-2 text-sm">
           Try clearing one filter, or visit our Jalna Road showroom to browse
           full fabric books.
         </p>
@@ -21,7 +21,7 @@ export function CollectionGrid({ items, onReset }: CollectionGridProps) {
           <button
             type="button"
             onClick={onReset}
-            className="text-ivory mt-5 inline-flex min-h-11 items-center rounded-full bg-teal-900 px-6 py-2.5 text-sm font-medium transition-colors hover:bg-teal-700"
+            className="bg-teal mt-5 inline-flex min-h-12 items-center rounded-full px-7 py-2.5 text-sm font-extrabold tracking-[0.04em] text-white transition-colors hover:bg-teal-700"
           >
             Reset filters
           </button>

@@ -21,7 +21,8 @@ const ASPECT_CLASS: Record<
   "16/9": "aspect-video",
 };
 
-const DARK_TONES: SwatchTone[] = ["teal-900", "teal-700", "charcoal"];
+const DARK_TONES: SwatchTone[] = ["teal", "teal-700", "maroon", "ink", "stone"];
+const WARM_BRIGHT_TONES: SwatchTone[] = ["amber", "yellow"];
 
 /**
  * Neutral, clearly labelled placeholder frame used when confirmed photography
@@ -31,32 +32,46 @@ export function PlaceholderFrame({
   label,
   caption,
   aspect = "4/5",
-  tone = "linen",
+  tone = "sand",
   darkSurface = false,
   className = "",
 }: PlaceholderFrameProps) {
   const isDark = darkSurface || DARK_TONES.includes(tone);
-  const bgClass = darkSurface ? "bg-teal-700/60" : SWATCH_BG_CLASS[tone];
-  const borderClass = isDark ? "border-gold-300/35" : "border-gold-500/40";
-  const labelClass = isDark ? "text-gold-300" : "text-charcoal";
-  const captionClass = isDark ? "text-ivory/90" : "text-charcoal/85";
+  const isWarmBright = !darkSurface && WARM_BRIGHT_TONES.includes(tone);
+  const bgClass = darkSurface ? "bg-teal-700" : SWATCH_BG_CLASS[tone];
+  const borderClass = isDark ? "border-white/25" : "border-line";
+  const labelClass = isDark
+    ? tone === "stone"
+      ? "text-white"
+      : "text-yellow"
+    : isWarmBright
+      ? "text-ink"
+      : "text-teal";
+  const captionClass = isDark
+    ? "text-white"
+    : isWarmBright
+      ? "text-ink"
+      : "text-ink";
 
   return (
     <div
-      className={`relative flex w-full flex-col justify-between overflow-hidden rounded-[2px] border p-4 ${ASPECT_CLASS[aspect]} ${bgClass} ${borderClass} ${className}`}
+      data-surface={isDark ? "dark" : undefined}
+      className={`relative flex w-full flex-col justify-between overflow-hidden rounded-xl border p-4 ${ASPECT_CLASS[aspect]} ${bgClass} ${borderClass} ${className}`}
     >
       <div
         aria-hidden="true"
-        className={`pointer-events-none h-px w-10 ${isDark ? "bg-gold-300/50" : "bg-gold-500/60"}`}
+        className={`pointer-events-none h-[3px] w-12 rounded-full ${isDark ? "bg-yellow" : "bg-gold-gradient"}`}
       />
-      <div className="space-y-1.5">
+      <div className="mt-6 space-y-1.5">
         <p
-          className={`text-[11px] font-semibold tracking-[0.14em] uppercase ${labelClass}`}
+          className={`pr-10 text-[11px] font-extrabold tracking-[0.12em] uppercase sm:pr-0 ${labelClass}`}
         >
           {label}
         </p>
         {caption ? (
-          <p className={`text-xs leading-relaxed ${captionClass}`}>{caption}</p>
+          <p className={`line-clamp-3 text-xs leading-relaxed ${captionClass}`}>
+            {caption}
+          </p>
         ) : null}
       </div>
     </div>

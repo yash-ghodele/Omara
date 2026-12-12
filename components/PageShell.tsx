@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { Reveal } from "./Reveal";
+import { SectionTitle } from "./SectionTitle";
 
 interface PageShellProps {
   eyebrow: string;
@@ -24,36 +25,29 @@ export function PageShell({
   return (
     <section className="mx-auto max-w-[1320px] px-5 pt-32 pb-24 md:px-10 md:pt-40 lg:px-16 lg:pb-32">
       <Reveal>
-        <p className="text-xs font-semibold tracking-[0.14em] text-teal-900 uppercase">
-          {eyebrow}
-        </p>
-        <h1 className="font-display text-charcoal mt-4 max-w-3xl text-[44px] leading-none font-medium tracking-[-0.01em] md:text-[72px] lg:text-[88px]">
-          {title}
-        </h1>
-        <p className="text-stone mt-6 max-w-2xl text-base leading-[1.65] md:text-lg">
+        <SectionTitle as="h1" eyebrow={eyebrow} title={title} />
+        <p className="text-ink mt-6 max-w-2xl text-base leading-[1.65] md:text-lg">
           {description}
         </p>
 
         <div className="mt-8 flex flex-wrap items-center gap-4">
           <Link
             href={primaryCta.href}
-            className="text-ivory inline-flex min-h-11 items-center gap-2 rounded-full bg-teal-900 px-7 py-3 text-sm font-medium tracking-wide transition-colors hover:bg-teal-700"
+            className="bg-teal inline-flex min-h-12 items-center gap-2 rounded-full px-7 py-3 text-sm font-extrabold tracking-[0.04em] text-white transition-colors hover:bg-teal-700"
           >
             {primaryCta.label}
             <ArrowRight size={16} weight="light" aria-hidden="true" />
           </Link>
           <Link
             href={secondaryCta.href}
-            className="inline-flex min-h-11 items-center rounded-full border border-teal-900 px-7 py-3 text-sm font-medium tracking-wide text-teal-900 transition-colors hover:bg-teal-100"
+            className="border-teal text-teal inline-flex min-h-12 items-center rounded-full border-[1.5px] px-7 py-3 text-sm font-extrabold tracking-[0.04em] transition-colors hover:bg-teal-50"
           >
             {secondaryCta.label}
           </Link>
         </div>
 
-        <div className="border-gold-500/40 mt-12 border-t pt-6">
-          <p className="text-stone text-xs font-medium tracking-[0.02em]">
-            {phaseNote}
-          </p>
+        <div className="border-line mt-12 border-t pt-6">
+          <p className="text-stone text-xs font-medium">{phaseNote}</p>
         </div>
       </Reveal>
 

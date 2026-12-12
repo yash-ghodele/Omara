@@ -34,8 +34,8 @@ export function DrapeReveal({
     return (
       <motion.div
         className={className}
-        initial={{ clipPath: "inset(0 50% 0 50%)", opacity: 0.6 }}
-        animate={{ clipPath: "inset(0 0% 0 0%)", opacity: 1 }}
+        initial={{ clipPath: "inset(0 50% 0 50%)" }}
+        animate={{ clipPath: "inset(0 0% 0 0%)" }}
         transition={transition}
       >
         {children}
@@ -46,8 +46,8 @@ export function DrapeReveal({
   return (
     <motion.div
       className={className}
-      initial={{ clipPath: "inset(0 50% 0 50%)", opacity: 0.6 }}
-      whileInView={{ clipPath: "inset(0 0% 0 0%)", opacity: 1 }}
+      initial={{ clipPath: "inset(0 50% 0 50%)" }}
+      whileInView={{ clipPath: "inset(0 0% 0 0%)" }}
       viewport={{ once: true, amount: 0.2 }}
       transition={transition}
     >

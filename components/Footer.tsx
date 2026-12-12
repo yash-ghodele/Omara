@@ -1,47 +1,53 @@
 import Link from "next/link";
 import {
-  MapPin,
   ArrowUpRight,
   Clock,
-  Phone,
   InstagramLogo,
+  MapPin,
+  Phone,
 } from "@phosphor-icons/react/dist/ssr";
 import { siteConfig } from "@/content/site";
 import { BrandMark } from "./BrandMark";
 
 export function Footer() {
   return (
-    <footer className="border-gold-500/40 text-ivory border-t bg-teal-900">
+    <footer data-surface="dark" className="bg-teal text-white">
+      <div aria-hidden="true" className="bg-gold-gradient h-[3px] w-full" />
+      <div
+        aria-hidden="true"
+        className="bg-yellow/60 mt-[3px] h-[1px] w-full"
+      />
+
       <div className="mx-auto max-w-[1320px] px-5 py-16 md:px-10 lg:px-16 lg:py-20">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="space-y-5 lg:col-span-4">
-            <BrandMark tone="light" size="footer" />
-            <p className="font-display text-ivory max-w-sm text-2xl leading-snug font-medium">
+            <BrandMark variant="primary" tone="light" />
+            <p className="font-display max-w-sm text-2xl leading-snug font-medium text-white italic">
               {siteConfig.tagline}
             </p>
-            <p className="text-ivory/80 max-w-sm text-sm leading-relaxed">
+            <p className="max-w-sm text-sm leading-relaxed text-teal-50">
               {siteConfig.subline}
             </p>
           </div>
 
           <div className="space-y-4 lg:col-span-4">
-            <p className="text-gold-300 text-xs font-semibold tracking-[0.14em] uppercase">
+            <p className="text-yellow text-xs font-extrabold tracking-[0.12em] uppercase">
               Showroom
             </p>
-            <div className="text-ivory/90 space-y-3 text-sm">
+            <div className="space-y-3 text-sm text-white">
               <div className="flex items-start gap-2.5">
                 <MapPin
                   size={18}
                   weight="light"
                   aria-hidden="true"
-                  className="text-gold-300 mt-0.5 shrink-0"
+                  className="text-yellow mt-0.5 shrink-0"
                 />
                 <div>
                   <p className="font-medium">
                     {siteConfig.area}, {siteConfig.cityPrimary} (
                     {siteConfig.cityLegacy})
                   </p>
-                  <p className="text-gold-300/90 mt-0.5 text-xs">
+                  <p className="mt-0.5 text-xs text-teal-50">
                     {siteConfig.streetAddress}
                   </p>
                 </div>
@@ -52,9 +58,9 @@ export function Footer() {
                   size={18}
                   weight="light"
                   aria-hidden="true"
-                  className="text-gold-300 mt-0.5 shrink-0"
+                  className="text-yellow mt-0.5 shrink-0"
                 />
-                <p className="text-ivory/80 text-xs">{siteConfig.hours}</p>
+                <p className="text-xs text-teal-50">{siteConfig.hours}</p>
               </div>
 
               <div className="flex items-start gap-2.5">
@@ -62,17 +68,17 @@ export function Footer() {
                   size={18}
                   weight="light"
                   aria-hidden="true"
-                  className="text-gold-300 mt-0.5 shrink-0"
+                  className="text-yellow mt-0.5 shrink-0"
                 />
                 {siteConfig.phoneHref ? (
                   <a
                     href={siteConfig.phoneHref}
-                    className="decoration-gold-300/60 hover:text-gold-300 underline underline-offset-4"
+                    className="decoration-yellow/70 hover:text-yellow underline underline-offset-4"
                   >
                     {siteConfig.phoneDisplay}
                   </a>
                 ) : (
-                  <span className="text-gold-300/90 text-xs">
+                  <span className="text-xs text-teal-50">
                     {siteConfig.phoneDisplay}
                   </span>
                 )}
@@ -83,20 +89,20 @@ export function Footer() {
                   size={18}
                   weight="light"
                   aria-hidden="true"
-                  className="text-gold-300 mt-0.5 shrink-0"
+                  className="text-yellow mt-0.5 shrink-0"
                 />
                 {siteConfig.instagramUrl ? (
                   <a
                     href={siteConfig.instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-gold-300 inline-flex items-center gap-1"
+                    className="hover:text-yellow inline-flex items-center gap-1"
                   >
                     {siteConfig.instagramHandle}
                     <ArrowUpRight size={14} weight="light" aria-hidden="true" />
                   </a>
                 ) : (
-                  <span className="text-gold-300/90 text-xs">
+                  <span className="text-xs text-teal-50">
                     {siteConfig.instagramHandle}
                   </span>
                 )}
@@ -109,7 +115,7 @@ export function Footer() {
                   href={siteConfig.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="border-gold-300/60 text-ivory inline-flex min-h-11 items-center gap-2 rounded-full border px-5 py-2 text-xs font-semibold tracking-[0.1em] uppercase transition-colors hover:bg-teal-700"
+                  className="border-yellow text-yellow inline-flex min-h-11 items-center gap-2 rounded-full border-[1.5px] px-5 py-2 text-xs font-extrabold tracking-[0.04em] transition-colors hover:bg-teal-700"
                 >
                   Open in Google Maps
                   <ArrowUpRight size={14} weight="light" aria-hidden="true" />
@@ -117,7 +123,7 @@ export function Footer() {
               ) : (
                 <Link
                   href="/visit"
-                  className="border-gold-300/50 text-gold-300 inline-flex min-h-11 items-center gap-2 rounded-full border px-5 py-2 text-xs font-semibold tracking-[0.1em] uppercase transition-colors hover:bg-teal-700"
+                  className="border-yellow text-yellow inline-flex min-h-11 items-center gap-2 rounded-full border-[1.5px] px-5 py-2 text-xs font-extrabold tracking-[0.04em] transition-colors hover:bg-teal-700"
                 >
                   Showroom &amp; directions
                   <ArrowUpRight size={14} weight="light" aria-hidden="true" />
@@ -127,16 +133,16 @@ export function Footer() {
           </div>
 
           <div className="space-y-4 lg:col-span-4">
-            <p className="text-gold-300 text-xs font-semibold tracking-[0.14em] uppercase">
+            <p className="text-yellow text-xs font-extrabold tracking-[0.12em] uppercase">
               Explore
             </p>
             <nav aria-label="Footer navigation">
-              <ul className="grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm">
+              <ul className="grid grid-cols-2 gap-x-6 gap-y-1.5 text-sm">
                 {siteConfig.footerLinks.map((item) => (
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className="text-ivory/85 hover:text-gold-300 inline-flex min-h-11 items-center transition-colors"
+                      className="hover:text-yellow inline-flex min-h-11 items-center text-teal-50 transition-colors"
                     >
                       {item.label}
                     </Link>
@@ -147,12 +153,12 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="border-gold-500/40 text-ivory/75 mt-14 flex flex-col gap-4 border-t pt-8 text-xs sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-14 flex flex-col gap-4 border-t border-white/20 pt-8 text-xs text-teal-50 sm:flex-row sm:items-center sm:justify-between">
           <p>
             &copy; {new Date().getFullYear()} {siteConfig.brandName}.{" "}
             {siteConfig.cityPrimary} ({siteConfig.cityLegacy}).
           </p>
-          <p className="text-gold-300">{siteConfig.agencyCredit.label}</p>
+          <p className="text-yellow">{siteConfig.agencyCredit.label}</p>
         </div>
       </div>
     </footer>

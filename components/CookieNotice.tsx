@@ -11,14 +11,14 @@ export function CookieNotice() {
   return (
     <aside
       aria-label="Cookie and analytics consent"
-      className="border-gold-500/40 bg-ivory text-charcoal fixed inset-x-4 bottom-4 z-30 max-w-md rounded-[2px] border p-4 shadow-md sm:right-auto sm:left-5"
+      className="border-line text-ink fixed inset-x-4 bottom-4 z-30 max-w-md rounded-2xl border bg-white p-4 shadow-[0_12px_32px_rgba(37,36,34,0.14)] sm:right-auto sm:left-5"
     >
-      <p className="text-charcoal text-xs leading-relaxed">
+      <p className="text-ink text-xs leading-relaxed">
         We use optional analytics to understand how visitors explore our fabrics
         and Room Studio.{" "}
         <Link
           href="/privacy"
-          className="font-medium text-teal-900 underline underline-offset-2"
+          className="text-teal font-extrabold underline underline-offset-2"
         >
           Privacy policy
         </Link>
@@ -28,14 +28,14 @@ export function CookieNotice() {
         <button
           type="button"
           onClick={accept}
-          className="text-ivory inline-flex min-h-11 items-center rounded-full bg-teal-900 px-5 py-2 text-xs font-semibold tracking-wide transition-colors hover:bg-teal-700"
+          className="bg-teal inline-flex min-h-11 items-center rounded-full px-5 py-2 text-xs font-extrabold tracking-[0.04em] text-white transition-colors hover:bg-teal-700"
         >
           Accept analytics
         </button>
         <button
           type="button"
           onClick={decline}
-          className="inline-flex min-h-11 items-center rounded-full border border-teal-900/40 px-5 py-2 text-xs font-medium text-teal-900 transition-colors hover:bg-teal-100"
+          className="border-teal text-teal inline-flex min-h-11 items-center rounded-full border-[1.5px] px-5 py-2 text-xs font-extrabold tracking-[0.04em] transition-colors hover:bg-teal-50"
         >
           Essential only
         </button>
